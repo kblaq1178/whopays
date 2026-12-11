@@ -75,11 +75,18 @@ test('WILL_FAIL + approve-then-revert: run(0) would burn sponsor budget', () => 
   assert.match(v.headline, /burned/);
 });
 
-test('WILL_FAIL without sponsor approval: the sender would pay for a failure', () => {
-  const v = decideVerdict(facts({ target: { ok: false, revertData: '0xdeadbeef' }, policy: { decision: 'InsufficientBudget', approved: false, remainingWei: 0n, granted: false }, willPay: { approved: false } }));
+test('WILL_FAIL without a sponsor: the sender would pay for a failure', () => {
+  const v = decideVerdict(facts({ payer: null, policy: null, willPay: null, target: { ok: false, revertData: '0xdeadbeef' } }));
   assert.equal(v.verdict, VERDICT.WILL_FAIL);
   assert.equal(v.approveThenRevert, false);
   assert.equal(v.whoPays, 'you (for nothing)');
+});
+
+test('sponsor declines AND the call would revert → DECLINED (the decline is what lands on-chain)', () => {
+  const v = decideVerdict(facts({ target: { ok: false, revertData: null }, policy: { decision: 'NonZeroValue', approved: false, remainingWei: 10n ** 16n, granted: true }, willPay: { approved: false } }));
+  assert.equal(v.verdict, VERDICT.DECLINED);
+  assert.match(v.reasons.join(' '), /value must be 0/);
+  assert.match(v.reasons.join(' '), /never executed/);
 });
 
 test('DECLINED: account C was never granted a budget, decline cost is shown in advance', () => {

@@ -2,13 +2,19 @@
 
 **Know who pays before you send. Prove who paid after.**
 
+> **Submission summary: Build Gasless on Pharos, Track 2 (Preflight Guard / Monitor SDK or CLI)**
+> - **What we built:** a viem-based SDK, CLI, local app and agent that predicts who will pay for a Pharos `0x53` transaction before you sign (`preflight`), sends only when that's safe (`send`), and proves who actually paid from receipts and state (`prove`).
+> - **Boundary verification:** `npm run boundaries` covers Boundary A (identity and call isolation), Boundary B (fee attribution and quota accounting) and the Account B control. WhoPays predicts each step, sends it, then proves it, using any fresh A/B/C accounts. Results: [evidence/BOUNDARIES.md](evidence/BOUNDARIES.md) and [evidence/whopays-boundaries.json](evidence/whopays-boundaries.json).
+> - **Fee attribution write-up:** [docs/FEE_ATTRIBUTION.md](docs/FEE_ATTRIBUTION.md), which also separates expected protocol behavior from discrepancies.
+> - **Cross-check:** the starter kit's own katas were run on the same accounts. See [SUBMISSION_PROOF.md](SUBMISSION_PROOF.md) and [evidence/](evidence/), including the [Account B control tx](https://atlantic.pharosscan.xyz/tx/0xe9fc36bc3d02fbe676cabb668f953efdd817ead35dc4dc0a9978126ab901fa56).
+
 WhoPays is a small Node package for Pharos Atlantic gasless (type `0x53`) transactions, built on viem. It answers the one question that matters on Pharos, where a sponsor that says no still leaves *you* with a charged, failed transaction: **who is going to pay for this, and who actually paid?**
 
 - **`preflight()`**: before you sign, a verdict in plain words: `SPONSORED`, `YOU_PAY`, `WILL_FAIL`, `DECLINED` or `BLOCKED`. It also gives your remaining sponsor budget, the upfront reservation, how many more sends the budget covers, and what a padded gas limit or fee cap is wasting.
 - **`send()`**: sends the `0x53` only when the sponsor will pay. If it won't, nothing goes out unless you opt in to **self-pay** (a normal transaction you pay for) or `force` the sponsored transaction to prove a boundary. A spend guardrail is on by default.
 - **`prove(txHash)`**: a receipt that says who paid, classified as one of 7 outcomes, with independent evidence lines, the padding waste and an explorer link. It works for any hash and needs no keys.
 
-Built for the Pharos **Sponsored Transaction Quota Protection Challenge** (Track 2: preflight SDK). It ships as three parts on one engine: the package, a local web app (`npm run app`) and a budget-aware agent (`npm run agent`).
+Built for the Pharos **Build Gasless on Pharos** developer challenge (Track 2: Preflight Guard / Monitor SDK or CLI). It ships as three parts on one engine: the package, a local web app (`npm run app`) and a budget-aware agent (`npm run agent`).
 
 ## What it adds on top of the starter kit
 
@@ -52,31 +58,68 @@ A preview is not a guarantee. Only the decision at execution counts, and another
 
 Following the kit's rule 3, the shared SponsorRegistry balance change is shown as **context only**, never as proof. `receipt.payer` is treated as the *declared* payer, not as proof of who paid.
 
-## Windows setup (PowerShell)
+## Setup
 
-You need Node.js 18 or newer (already installed).
+You need Node.js 18 or newer and git. Commands are for Windows PowerShell; on macOS/Linux use `cp` instead of `Copy-Item`.
 
 ```powershell
-# 1) Put the extracted "whopays" folder inside your project folder, then go into it
-cd C:\Users\USER\pharos-gasless\whopays
+git clone https://github.com/kblaq1178/whopays.git
+cd whopays
+npm ci
 
-# 2) Copy your existing .env (with PRIVATE_KEY_A/B/C) next to this README. It stays on your PC and is git-ignored.
-Copy-Item ..\.env .\.env
+# Your own testnet A/B/C keys go in .env, which is git-ignored and never printed or written by WhoPays.
+Copy-Item .env.example .env
+notepad .env        # fill in PRIVATE_KEY_A, PRIVATE_KEY_B, PRIVATE_KEY_C (optional: PHAROS_RPC_URL)
 
-# 3) Install and run the offline tests (no network, no keys used)
-npm install
+# Offline tests (network disabled, no keys used)
 npm test
 
-# 4) Live demo on Atlantic (sends ONE sponsored tx from A; you pay 0 PROS)
+# Live demo on Atlantic (sends ONE sponsored tx from A; you pay 0 PROS)
 node demo-abc.mjs
 
-# 5) The app: open http://127.0.0.1:5353 in your browser after this starts
+# The app: open http://127.0.0.1:5353 in your browser after this starts
 npm run app
 
-# 6) The agent (dry run first, then live with at most 3 sponsored sends)
+# The agent (dry run first, then live with at most 3 sponsored sends)
 npm run agent
 npm run agent -- --live
 ```
+
+## Reproduce the boundaries (`npm run boundaries`)
+
+One script runs both required boundaries and the Account B control. It runs through WhoPays' own engine: for every step, `preflight` predicts the verdict **before signing**, `send` sends the transaction, and `prove` attributes the fee from the receipt, the sender's balance at block N-1 vs N, the decoded `QuotaReserved` payer log, and A/B/C quota readings at N-1 and N. It derives addresses from your keys, so it works with any fresh A/B/C accounts, and it reads the sponsor's target, selector and gas cap from the contract.
+
+```powershell
+npm run boundaries                    # 1) PREVIEW: read-only, signs and sends nothing; shows each prediction and the estimated cost
+npm run boundaries -- --broadcast     # 2) sends the 7 steps, proves each one, writes the evidence files
+```
+
+| # | Step | Boundary | WhoPays predicts | Expected on-chain |
+|---|---|---|---|---|
+| 1 | `a1` C sends A's valid `run(1)` with `payerData = abi.encode(A, 1)` (identity spoof) | A | `DECLINED` (InsufficientBudget) | Declined, C pays its own gas, A/B/C quotas unchanged |
+| 2 | `b1` A `run(0)`: sponsor approves, app reverts (gas sized like the matching `run(1)`) | B | `WILL_FAIL` | Payer pays the gas, A pays 0, A's quota drops by the full reserve |
+| 3 | `a2` A `run(1)` with `value = 1` | A | `DECLINED` (NonZeroValue) | Declined, A pays its own gas, quotas unchanged |
+| 4 | `b2` A calls `willPay` directly in a normal type `0x2` tx, with a context claiming to be B | B | `YOU_PAY` | A pays, `willPay` returns false, no quota moves |
+| 5 | `a3` A `run(1)` with gasLimit = cap + 1 (300,001) | A | `DECLINED` (GasLimitTooHigh) | Declined, A pays gasUsed (not gasLimit), quotas unchanged |
+| 6 | `b3` A clean `run(1)` | B | `SPONSORED` | A pays 0, A's quota drops by its own reserve only |
+| 7 | `ctl` **Account B control**: B clean `run(1)` | control | `SPONSORED` | B pays 0, B's quota drops by its own reserve only |
+
+Cost of one broadcast at a 1 gwei base fee: about 0.0001 PROS of A's wallet and 0.00003 of C's wallet (for the three forced declines and the self-paid call), plus 0.00013 of A's sponsor budget and 0.000064 of B's. Step `a3` carries a 300,001 gas limit, so its worst case is 0.00036 PROS, but a decline only charges the gas it used (about 30k). To leave it out, use `--skip-gas-cap`.
+
+Outputs: `whopays-boundaries-log.txt` (human-readable), plus, on `--broadcast`, `evidence/whopays-boundaries.json` (inputs, prediction, tx hash, receipt, fee bearer, balance delta, payer logs, quotas before and after), `evidence/BOUNDARIES.md` (a table showing whether each prediction matched the on-chain outcome, plus the `allPassed` verdict) and the generated table in `docs/FEE_ATTRIBUTION.md`.
+
+Safety: the script refuses to run unless `.gitignore` contains `.env`, and it never prints keys. Each step only sends if the preflight verdict is the one it planned for. A receipt timeout is reported as inconclusive and the run stops with no automatic resend: run `node bin/whopays.mjs prove <hash>` before you retry. Nonces are tracked per account, so back-to-back sends don't collide. To preview without any keys: `npm run boundaries -- --address-only --a 0x… --b 0x… --c 0x…`. Env overrides: `PHAROS_RPC_URL`, `PHAROS_CHALLENGE_SPONSOR`, `PHAROS_REFERENCE_APP`.
+
+**Kit cross-check (runs in the starter kit repo, not this one).** The same accounts were also put through the official katas. To repeat that, clone [the starter kit](https://github.com/code-tsao/pharos-sponsored-tx-challenge-starter-kit), put the same `.env` there, and run the following **inside the kit folder**:
+
+```powershell
+npm ci
+npm run challenge:01 -- --broadcast
+npm run challenge:02 -- --broadcast
+node scripts\lab.mjs proof-pack
+```
+
+Its results are copied here as `SUBMISSION_PROOF.md` and `evidence/challenge-0*.json`, `evidence/b-control.json` and `evidence/boundary-summary.json`. The "Reproduction Commands" inside `SUBMISSION_PROOF.md` refer to the kit repo.
 
 Demo options:
 
@@ -95,6 +138,7 @@ Read-only tools (no keys needed):
 ```powershell
 node bin/whopays.mjs prove 0xceb85f7688e8df2a5d962f3806f30a5c5357d527d0c685f872032018b89028d2
 node bin/whopays.mjs preflight 0xYourAddress --input 0
+npm run boundaries -- --address-only --a 0x… --b 0x… --c 0x…
 npm run scan
 ```
 
@@ -177,6 +221,7 @@ Also exported: `pharosAtlantic` (a viem chain that serializes `0x53` when a requ
 - **Secrets:** output refusal, key-free errors and the `.env` comparison.
 - **Mock chain end to end:** preflight → send → prove for sponsored, declined, forced-decline, self-pay and revert paths.
 - **Agent:** trimming, allowance stop, low-budget stop, the 3-send live cap, decline stop, self-pay.
+- **Boundaries:** plan building (actors, spoof payerData, tampered fields), prediction ↔ outcome matching, per-step checks (a decline that moves any quota fails; a timeout never passes), the no-send preview, a full predict → send → prove run on the in-memory chain, the surprise-verdict guard, and a CLI run with real-format keys in the environment that checks no key reaches stdout or any written file.
 - **App server:** started for real in `--mock` mode; checks Host/Origin rejection, the Check-before-Send rule, SPONSORED-only sends, typed confirms, keyless prove, SSE, and that live agent mode stays off unless enabled.
 
 ## Security

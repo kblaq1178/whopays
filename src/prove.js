@@ -138,6 +138,12 @@ export async function gatherEvidence(client, txHash, { snapshots = null, replayR
     }
   }
 
+  // A normal (non-0x53) tx sent straight to a known sponsor, e.g. a self-paid direct willPay call:
+  // decode any payer events it emitted, so "no QuotaReserved" is visible in the evidence.
+  if (type !== '0x53' && tx.to && emitsApprovalLog(client, tx.to)) {
+    ev.directSponsorCallLogs = decodePayerLogs(rcRaw.logs, tx.to);
+  }
+
   // Why did it revert? Replay the call at block N-1 as the sender (target only, payer-independent).
   if (receipt.status === 0 && replayRevert && tx.to) {
     const approvedByLog = (ev.payerLogs || []).some((l) => l.approval);

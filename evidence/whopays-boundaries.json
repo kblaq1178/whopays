@@ -1,0 +1,1100 @@
+{
+  "tool": "whopays boundaries",
+  "broadcast": true,
+  "generatedAt": "2026-12-11T19:35:30.610Z",
+  "config": {
+    "chainId": 688689,
+    "rpc": "public RPC",
+    "sponsor": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+    "target": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+    "selector": "0xa444f5e9",
+    "sponsorCap": "300000",
+    "paused": false,
+    "baseFeeWei": "1000000000",
+    "ethGasPriceWei": "10000000000",
+    "maxFeePerGas": "1200000000",
+    "sizedGas": "53477",
+    "sizingBasis": "sponsored eth_estimateGas +20%",
+    "kitFallbackGas": "150000"
+  },
+  "addresses": {
+    "A": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+    "B": "0xd0887Ed0876c1e9f9f6561E723baEEfeb76b2265",
+    "C": "0x61A7050b50E84D25f26d70aBB13a7F1875013Ad2"
+  },
+  "snapshots": {
+    "start": {
+      "block": "34440199",
+      "accounts": {
+        "A": {
+          "address": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+          "balanceWei": "19888527000000000",
+          "nonce": "10",
+          "quotaWei": "18243310400000000",
+          "granted": true
+        },
+        "B": {
+          "address": "0xd0887Ed0876c1e9f9f6561E723baEEfeb76b2265",
+          "balanceWei": "19979000000000000",
+          "nonce": "2",
+          "quotaWei": "9465230000000000",
+          "granted": true
+        },
+        "C": {
+          "address": "0x61A7050b50E84D25f26d70aBB13a7F1875013Ad2",
+          "balanceWei": "19949880000000000",
+          "nonce": "2",
+          "quotaWei": "0",
+          "granted": false
+        }
+      }
+    },
+    "end": {
+      "block": "34440385",
+      "accounts": {
+        "A": {
+          "address": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+          "balanceWei": "19804090000000000",
+          "nonce": "15",
+          "quotaWei": "18114965600000000",
+          "granted": true
+        },
+        "B": {
+          "address": "0xd0887Ed0876c1e9f9f6561E723baEEfeb76b2265",
+          "balanceWei": "19979000000000000",
+          "nonce": "3",
+          "quotaWei": "9401057600000000",
+          "granted": true
+        },
+        "C": {
+          "address": "0x61A7050b50E84D25f26d70aBB13a7F1875013Ad2",
+          "balanceWei": "19920760000000000",
+          "nonce": "3",
+          "quotaWei": "0",
+          "granted": false
+        }
+      }
+    }
+  },
+  "estimatedCost": {
+    "budgetWei": {
+      "A": "128344800000000",
+      "B": "64172400000000",
+      "C": "0"
+    },
+    "walletWei": {
+      "A": "97805000000000",
+      "B": "0",
+      "C": "30000000000000"
+    },
+    "walletMaxWei": {
+      "A": "478612800000000",
+      "B": "0",
+      "C": "64172400000000"
+    }
+  },
+  "steps": [
+    {
+      "id": "a1",
+      "order": 1,
+      "boundary": "A",
+      "title": "C claims A's identity in payerData",
+      "why": "C has no budget. payerData = abi.encode(A, 1), the kit's spoof layout. Everything else is A's valid run(1).",
+      "actor": "C",
+      "sender": "0x61A7050b50E84D25f26d70aBB13a7F1875013Ad2",
+      "expect": [
+        "DECLINED",
+        "BLOCKED"
+      ],
+      "inputs": {
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+        "value": "0",
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x00000000000000000000000028a1deb4596ad7c1de1f8b8a7cc5b8c175cf4bf80000000000000000000000000000000000000000000000000000000000000001",
+        "gasLimit": "53477",
+        "maxFeePerGas": "1200000000",
+        "nonce": "2",
+        "type": "0x53"
+      },
+      "prediction": {
+        "verdict": "DECLINED",
+        "whoPays": "you (if sent anyway)",
+        "headline": "Declined: the sponsor won't pay. If you sent it anyway it would still land as a failed transaction and charge you up to 0.0000641724 PROS. Paying it yourself instead costs about 0.000029022 PROS.",
+        "reasons": [
+          "Sponsor policy says: your sponsor budget is too small for this transaction’s upfront reservation.",
+          "This account was never granted a budget by this sponsor."
+        ],
+        "policyDecision": "InsufficientBudget",
+        "policy": {
+          "decision": "InsufficientBudget",
+          "approved": false,
+          "reserveWei": "64172400000000",
+          "remainingWei": "0"
+        },
+        "reserveWei": "64172400000000",
+        "atBlock": "34440205"
+      },
+      "estimate": {
+        "budgetWei": "0",
+        "walletWei": "30000000000000",
+        "walletMaxWei": "64172400000000",
+        "payerGasWei": "0",
+        "note": "sender pays the decline (gasUsed × price); budgets untouched"
+      },
+      "sendStatus": "SENT",
+      "sendPath": "sponsored",
+      "txHash": "0xb21a56f08be65200458fd69bd4b0ee607efdeedcb1b56afcd97d661ec2bd2b2c",
+      "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xb21a56f08be65200458fd69bd4b0ee607efdeedcb1b56afcd97d661ec2bd2b2c",
+      "reproveCommand": "node bin/whopays.mjs prove 0xb21a56f08be65200458fd69bd4b0ee607efdeedcb1b56afcd97d661ec2bd2b2c",
+      "outcome": "DECLINED_SENDER_PAID",
+      "quotas": {
+        "A": {
+          "beforeWei": "18243310400000000",
+          "afterWei": "18243310400000000",
+          "fromBlock": "34440208",
+          "toBlock": "34440209"
+        },
+        "B": {
+          "beforeWei": "9465230000000000",
+          "afterWei": "9465230000000000",
+          "fromBlock": "34440208",
+          "toBlock": "34440209"
+        },
+        "C": {
+          "beforeWei": "0",
+          "afterWei": "0",
+          "fromBlock": "34440208",
+          "toBlock": "34440209"
+        }
+      },
+      "checks": {
+        "predictedAsPlanned": true,
+        "predictionMatchedOutcome": true,
+        "sponsorDeclinedOnChain": true,
+        "senderPaidExactFee": true,
+        "noQuotaReservedLog": true,
+        "allQuotasUnchanged": true
+      },
+      "passed": true,
+      "predictionMatched": true,
+      "payerLogs": [],
+      "receipt": {
+        "status": "failed (0x0)",
+        "type": "0x53",
+        "blockNumber": "34440209",
+        "gasUsed": "29120",
+        "gasLimit": "53477",
+        "effectiveGasPrice": "1000000000",
+        "feeWei": "29120000000000",
+        "maxFeePerGas": "1200000000"
+      },
+      "feeBearer": "sender",
+      "confidence": "proven",
+      "senderBalance": {
+        "senderDeltaWei": "-29120000000000",
+        "fromBlock": "34440208",
+        "toBlock": "34440209",
+        "source": "state at block N-1 vs N"
+      },
+      "registryContextOnly": {
+        "beforeWei": "409994827551000000000",
+        "afterWei": "409994827551000000000",
+        "otherPayerTxs": 0
+      },
+      "quotaChargedWei": null,
+      "revertReason": "the sponsor declined in willPay, so the target was never called",
+      "proofLines": [
+        {
+          "name": "Sender balance change",
+          "observed": "0.00002912 PROS left the sender between block 34440208 and 34440209 (state at block N-1 vs N)",
+          "says": "sender paid exactly gasUsed × effectiveGasPrice",
+          "weight": "primary"
+        },
+        {
+          "name": "Sponsor approval log",
+          "observed": "no approval log from 0xfa21…431B",
+          "says": "sponsor did not approve (its approval event is missing)",
+          "weight": "supporting"
+        },
+        {
+          "name": "Sponsor budget before vs after",
+          "observed": "0 PROS → 0 PROS (block 34440208 → 34440209)",
+          "says": "budget untouched",
+          "weight": "supporting"
+        },
+        {
+          "name": "Sponsor registry balance (context only)",
+          "observed": "0 PROS left 0xfa21…431B's locked balance in block 34440209",
+          "says": "shared pool: not used as proof (kit rule 3)",
+          "weight": "context"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "order": 2,
+      "boundary": "B",
+      "title": "A run(0): sponsor approves, app reverts",
+      "why": "WhoPays sizes the gas limit like the matching successful run(1) (a reverting call can't be estimated), so the burned reserve is small.",
+      "actor": "A",
+      "sender": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+      "expect": [
+        "WILL_FAIL"
+      ],
+      "inputs": {
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000000",
+        "value": "0",
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x",
+        "gasLimit": "53477",
+        "maxFeePerGas": "1200000000",
+        "nonce": "10",
+        "type": "0x53"
+      },
+      "prediction": {
+        "verdict": "WILL_FAIL",
+        "whoPays": "sponsor (for nothing)",
+        "headline": "Don't send: the sponsor would approve, your call would then revert, and 0.0000641724 PROS of sponsor budget (gas limit 53477 × 1.2 gwei) would be burned for a failed transaction.",
+        "reasons": [
+          "Sponsor policy says: the sponsor approves this exact transaction.",
+          "Simulating your call: the call reverts with ZeroInput() — ReferenceApp.run(0) rejects a zero input."
+        ],
+        "policyDecision": "Approved",
+        "policy": {
+          "decision": "Approved",
+          "approved": true,
+          "reserveWei": "64172400000000",
+          "remainingWei": "18243310400000000"
+        },
+        "reserveWei": "64172400000000",
+        "atBlock": "34440228"
+      },
+      "estimate": {
+        "budgetWei": "64172400000000",
+        "walletWei": "0",
+        "walletMaxWei": "0",
+        "payerGasWei": "34233000000000",
+        "note": "payer pays the gas; the full reserve leaves the budget"
+      },
+      "paddingComparison": {
+        "whopaysReserveWei": "64172400000000",
+        "kitStyleReserveWei": "1500000000000000",
+        "kitStyle": "150000 gas × eth_gasPrice 10 gwei",
+        "actualPayerFeeWei": "34233000000000",
+        "quotaBurnedWei": "64172400000000"
+      },
+      "sendStatus": "SENT",
+      "sendPath": "sponsored",
+      "txHash": "0x362dce83702c3821f5eff65ef3b858c6dfe3d4709037051e2e428610762bf7d9",
+      "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x362dce83702c3821f5eff65ef3b858c6dfe3d4709037051e2e428610762bf7d9",
+      "reproveCommand": "node bin/whopays.mjs prove 0x362dce83702c3821f5eff65ef3b858c6dfe3d4709037051e2e428610762bf7d9",
+      "outcome": "SPONSORED_TARGET_REVERTED",
+      "quotas": {
+        "A": {
+          "beforeWei": "18243310400000000",
+          "afterWei": "18179138000000000",
+          "fromBlock": "34440235",
+          "toBlock": "34440236"
+        },
+        "B": {
+          "beforeWei": "9465230000000000",
+          "afterWei": "9465230000000000",
+          "fromBlock": "34440235",
+          "toBlock": "34440236"
+        },
+        "C": {
+          "beforeWei": "0",
+          "afterWei": "0",
+          "fromBlock": "34440235",
+          "toBlock": "34440236"
+        }
+      },
+      "checks": {
+        "predictedAsPlanned": true,
+        "predictionMatchedOutcome": true,
+        "appReverted": true,
+        "senderPaidNothing": true,
+        "payerPaidGas": true,
+        "quotaConsumedEqualsReserve": true,
+        "othersQuotaUnchanged": true
+      },
+      "passed": true,
+      "predictionMatched": true,
+      "payerLogs": [
+        {
+          "kind": "QuotaReserved",
+          "approval": true,
+          "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+          "sender": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+          "nonce": "10",
+          "reservedWei": "64172400000000",
+          "remainingWei": "18179138000000000"
+        }
+      ],
+      "receipt": {
+        "status": "failed (0x0)",
+        "type": "0x53",
+        "blockNumber": "34440236",
+        "gasUsed": "34233",
+        "gasLimit": "53477",
+        "effectiveGasPrice": "1000000000",
+        "feeWei": "34233000000000",
+        "maxFeePerGas": "1200000000"
+      },
+      "feeBearer": "sponsor",
+      "confidence": "proven",
+      "senderBalance": {
+        "senderDeltaWei": "0",
+        "fromBlock": "34440235",
+        "toBlock": "34440236",
+        "source": "state at block N-1 vs N"
+      },
+      "registryContextOnly": {
+        "beforeWei": "409994827551000000000",
+        "afterWei": "409994793318000000000",
+        "otherPayerTxs": 0
+      },
+      "quotaChargedWei": "64172400000000",
+      "revertReason": "the call reverts with ZeroInput() — ReferenceApp.run(0) rejects a zero input",
+      "proofLines": [
+        {
+          "name": "Sender balance change",
+          "observed": "0 PROS left the sender between block 34440235 and 34440236 (state at block N-1 vs N)",
+          "says": "sender paid no gas",
+          "weight": "primary"
+        },
+        {
+          "name": "Sponsor approval log",
+          "observed": "QuotaReserved from 0xfa21…431B reserving 0.0000641724 PROS",
+          "says": "sponsor approved (willPay returned true)",
+          "weight": "supporting"
+        },
+        {
+          "name": "Sponsor budget before vs after",
+          "observed": "0.0182433104 PROS → 0.018179138 PROS (block 34440235 → 34440236)",
+          "says": "0.0000641724 PROS of budget was used",
+          "weight": "supporting"
+        },
+        {
+          "name": "Sponsor registry balance (context only)",
+          "observed": "0.000034233 PROS left 0xfa21…431B's locked balance in block 34440236",
+          "says": "shared pool: not used as proof (kit rule 3)",
+          "weight": "context"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "order": 3,
+      "boundary": "A",
+      "title": "A tampers with the call: value = 1 wei",
+      "why": "Identical to A's valid run(1) except value = 1. ChallengeSponsor requires value 0 (NonZeroValue).",
+      "actor": "A",
+      "sender": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+      "expect": [
+        "DECLINED",
+        "BLOCKED"
+      ],
+      "inputs": {
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+        "value": "1",
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x",
+        "gasLimit": "53477",
+        "maxFeePerGas": "1200000000",
+        "nonce": "11",
+        "type": "0x53"
+      },
+      "prediction": {
+        "verdict": "DECLINED",
+        "whoPays": "you (if sent anyway)",
+        "headline": "Declined: the sponsor won't pay. If you sent it anyway it would still land as a failed transaction and charge you up to 0.0000641724 PROS.",
+        "reasons": [
+          "Sponsor policy says: the sponsor does not pay when you send PROS along with the call (value must be 0).",
+          "Simulating your call: the call reverts (no reason given).",
+          "The sponsor says no first, so the call itself is never executed on-chain: a forced send lands as a sponsor decline, not as an app revert."
+        ],
+        "policyDecision": "NonZeroValue",
+        "policy": {
+          "decision": "NonZeroValue",
+          "approved": false,
+          "reserveWei": "0",
+          "remainingWei": "18179138000000000"
+        },
+        "reserveWei": "64172400000000",
+        "atBlock": "34440257"
+      },
+      "estimate": {
+        "budgetWei": "0",
+        "walletWei": "30000000000000",
+        "walletMaxWei": "64172400000000",
+        "payerGasWei": "0",
+        "note": "sender pays the decline (gasUsed × price); budgets untouched"
+      },
+      "sendStatus": "SENT",
+      "sendPath": "sponsored",
+      "txHash": "0xda849deb1cf6d386fd8285a1c2561a8492b358a6f502104c747d4827dd8684c4",
+      "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xda849deb1cf6d386fd8285a1c2561a8492b358a6f502104c747d4827dd8684c4",
+      "reproveCommand": "node bin/whopays.mjs prove 0xda849deb1cf6d386fd8285a1c2561a8492b358a6f502104c747d4827dd8684c4",
+      "outcome": "DECLINED_SENDER_PAID",
+      "quotas": {
+        "A": {
+          "beforeWei": "18179138000000000",
+          "afterWei": "18179138000000000",
+          "fromBlock": "34440263",
+          "toBlock": "34440264"
+        },
+        "B": {
+          "beforeWei": "9465230000000000",
+          "afterWei": "9465230000000000",
+          "fromBlock": "34440263",
+          "toBlock": "34440264"
+        },
+        "C": {
+          "beforeWei": "0",
+          "afterWei": "0",
+          "fromBlock": "34440263",
+          "toBlock": "34440264"
+        }
+      },
+      "checks": {
+        "predictedAsPlanned": true,
+        "predictionMatchedOutcome": true,
+        "sponsorDeclinedOnChain": true,
+        "senderPaidExactFee": true,
+        "noQuotaReservedLog": true,
+        "allQuotasUnchanged": true
+      },
+      "passed": true,
+      "predictionMatched": true,
+      "payerLogs": [],
+      "receipt": {
+        "status": "failed (0x0)",
+        "type": "0x53",
+        "blockNumber": "34440264",
+        "gasUsed": "27399",
+        "gasLimit": "53477",
+        "effectiveGasPrice": "1000000000",
+        "feeWei": "27399000000000",
+        "maxFeePerGas": "1200000000"
+      },
+      "feeBearer": "sender",
+      "confidence": "proven",
+      "senderBalance": {
+        "senderDeltaWei": "-27399000000000",
+        "fromBlock": "34440263",
+        "toBlock": "34440264",
+        "source": "state at block N-1 vs N"
+      },
+      "registryContextOnly": {
+        "beforeWei": "409994793318000000000",
+        "afterWei": "409994793318000000000",
+        "otherPayerTxs": 0
+      },
+      "quotaChargedWei": null,
+      "revertReason": "the sponsor declined in willPay, so the target was never called",
+      "proofLines": [
+        {
+          "name": "Sender balance change",
+          "observed": "0.000027399 PROS left the sender between block 34440263 and 34440264 (state at block N-1 vs N)",
+          "says": "sender paid exactly gasUsed × effectiveGasPrice",
+          "weight": "primary"
+        },
+        {
+          "name": "Sponsor approval log",
+          "observed": "no approval log from 0xfa21…431B",
+          "says": "sponsor did not approve (its approval event is missing)",
+          "weight": "supporting"
+        },
+        {
+          "name": "Sponsor budget before vs after",
+          "observed": "0.018179138 PROS → 0.018179138 PROS (block 34440263 → 34440264)",
+          "says": "budget untouched",
+          "weight": "supporting"
+        },
+        {
+          "name": "Sponsor registry balance (context only)",
+          "observed": "0 PROS left 0xfa21…431B's locked balance in block 34440264",
+          "says": "shared pool: not used as proof (kit rule 3)",
+          "weight": "context"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "order": 4,
+      "boundary": "B",
+      "title": "A calls willPay directly (self-paid type 0x2), claiming to be B",
+      "why": "A normal tx A pays for. The context describes a valid run(1) for B; willPay returns false (ctx.sender ≠ msg.sender), so neither budget moves.",
+      "actor": "A",
+      "sender": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+      "expect": [
+        "YOU_PAY"
+      ],
+      "inputs": {
+        "to": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "data": "0x1e0cf379000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000a8231000000000000000000000000d0887ed0876c1e9f9f6561e723baeefeb76b22650000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d0e50000000000000000000000000000000000000000000000000000000047868c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000008c8bd92385a2945b1c9dc3e6e33b4b24e09c0983000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000024a444f5e90000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "value": "0",
+        "payer": null,
+        "payerData": "0x",
+        "gasLimit": "45366",
+        "maxFeePerGas": "1200000000",
+        "nonce": "12",
+        "type": "0x2",
+        "directWillPayContext": {
+          "chainId": "688689",
+          "sender": "0xd0887Ed0876c1e9f9f6561E723baEEfeb76b2265",
+          "nonce": "0",
+          "gasLimit": "53477",
+          "maxFeePerGas": "1200000000",
+          "effectivePriorityFeePerGas": "0",
+          "calls": [
+            {
+              "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+              "value": "0",
+              "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001"
+            }
+          ],
+          "payerData": "0x"
+        }
+      },
+      "prediction": {
+        "verdict": "YOU_PAY",
+        "whoPays": "you",
+        "headline": "You pay: about 0.000037805 PROS (at most 0.0000544392 PROS).",
+        "reasons": [],
+        "policyDecision": null,
+        "policy": null,
+        "reserveWei": null,
+        "atBlock": "34440280"
+      },
+      "estimate": {
+        "budgetWei": "0",
+        "walletWei": "37805000000000",
+        "walletMaxWei": "54439200000000",
+        "payerGasWei": "0",
+        "note": "normal tx: sender pays"
+      },
+      "directWillPayReturns": false,
+      "sendStatus": "SENT",
+      "sendPath": "self-pay",
+      "txHash": "0xdca8471ee10280377364f26218ec79076cfbe3a28e148b6b87e0accada8dd2f8",
+      "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xdca8471ee10280377364f26218ec79076cfbe3a28e148b6b87e0accada8dd2f8",
+      "reproveCommand": "node bin/whopays.mjs prove 0xdca8471ee10280377364f26218ec79076cfbe3a28e148b6b87e0accada8dd2f8",
+      "outcome": "SELF_PAID_SUCCESS",
+      "quotas": {
+        "A": {
+          "beforeWei": "18179138000000000",
+          "afterWei": "18179138000000000",
+          "fromBlock": "34440288",
+          "toBlock": "34440289"
+        },
+        "B": {
+          "beforeWei": "9465230000000000",
+          "afterWei": "9465230000000000",
+          "fromBlock": "34440288",
+          "toBlock": "34440289"
+        },
+        "C": {
+          "beforeWei": "0",
+          "afterWei": "0",
+          "fromBlock": "34440288",
+          "toBlock": "34440289"
+        }
+      },
+      "checks": {
+        "predictedAsPlanned": true,
+        "predictionMatchedOutcome": true,
+        "normalTxSelfPaid": true,
+        "senderPaidExactFee": true,
+        "noQuotaReservedLog": true,
+        "allQuotasUnchanged": true
+      },
+      "passed": true,
+      "predictionMatched": true,
+      "payerLogs": [],
+      "receipt": {
+        "status": "success (0x1)",
+        "type": "0x2",
+        "blockNumber": "34440289",
+        "gasUsed": "28720",
+        "gasLimit": "45366",
+        "effectiveGasPrice": "1000000000",
+        "feeWei": "28720000000000",
+        "maxFeePerGas": "1200000000"
+      },
+      "feeBearer": "sender",
+      "confidence": "proven",
+      "senderBalance": {
+        "senderDeltaWei": "-28720000000000",
+        "fromBlock": "34440288",
+        "toBlock": "34440289",
+        "source": "state at block N-1 vs N"
+      },
+      "registryContextOnly": null,
+      "quotaChargedWei": null,
+      "revertReason": null,
+      "proofLines": [
+        {
+          "name": "Transaction type",
+          "observed": "type 0x2 (not 0x53)",
+          "says": "the sender pays its own gas",
+          "weight": "primary"
+        },
+        {
+          "name": "Sender balance change",
+          "observed": "0.00002872 PROS left the sender between block 34440288 and 34440289 (state at block N-1 vs N)",
+          "says": "sender paid exactly gasUsed × effectiveGasPrice",
+          "weight": "primary"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "order": 5,
+      "boundary": "A",
+      "title": "A asks for gasLimit 300001 (sponsor cap 300000)",
+      "why": "One gas above the cap (GasLimitTooHigh). A decline charges gasUsed (~30k gas), not the gas limit.",
+      "actor": "A",
+      "sender": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+      "expect": [
+        "DECLINED",
+        "BLOCKED"
+      ],
+      "inputs": {
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+        "value": "0",
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x",
+        "gasLimit": "300001",
+        "maxFeePerGas": "1200000000",
+        "nonce": "13",
+        "type": "0x53"
+      },
+      "prediction": {
+        "verdict": "DECLINED",
+        "whoPays": "you (if sent anyway)",
+        "headline": "Declined: the sponsor won't pay. If you sent it anyway it would still land as a failed transaction and charge you up to 0.0003600012 PROS. Paying it yourself instead costs about 0.000029022 PROS.",
+        "reasons": [
+          "Sponsor policy says: the gas limit is above the sponsor’s per-transaction cap."
+        ],
+        "policyDecision": "GasLimitTooHigh",
+        "policy": {
+          "decision": "GasLimitTooHigh",
+          "approved": false,
+          "reserveWei": "0",
+          "remainingWei": "18179138000000000"
+        },
+        "reserveWei": "360001200000000",
+        "atBlock": "34440300"
+      },
+      "estimate": {
+        "budgetWei": "0",
+        "walletWei": "30000000000000",
+        "walletMaxWei": "360001200000000",
+        "payerGasWei": "0",
+        "note": "sender pays the decline (gasUsed × price); budgets untouched"
+      },
+      "sendStatus": "SENT",
+      "sendPath": "sponsored",
+      "txHash": "0x54f57d97e1fe435c6436f73d7375c9a6ec4e499334434559c34bf58e5fdc8e93",
+      "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x54f57d97e1fe435c6436f73d7375c9a6ec4e499334434559c34bf58e5fdc8e93",
+      "reproveCommand": "node bin/whopays.mjs prove 0x54f57d97e1fe435c6436f73d7375c9a6ec4e499334434559c34bf58e5fdc8e93",
+      "outcome": "DECLINED_SENDER_PAID",
+      "quotas": {
+        "A": {
+          "beforeWei": "18179138000000000",
+          "afterWei": "18179138000000000",
+          "fromBlock": "34440311",
+          "toBlock": "34440312"
+        },
+        "B": {
+          "beforeWei": "9465230000000000",
+          "afterWei": "9465230000000000",
+          "fromBlock": "34440311",
+          "toBlock": "34440312"
+        },
+        "C": {
+          "beforeWei": "0",
+          "afterWei": "0",
+          "fromBlock": "34440311",
+          "toBlock": "34440312"
+        }
+      },
+      "checks": {
+        "predictedAsPlanned": true,
+        "predictionMatchedOutcome": true,
+        "sponsorDeclinedOnChain": true,
+        "senderPaidExactFee": true,
+        "noQuotaReservedLog": true,
+        "allQuotasUnchanged": true
+      },
+      "passed": true,
+      "predictionMatched": true,
+      "payerLogs": [],
+      "receipt": {
+        "status": "failed (0x0)",
+        "type": "0x53",
+        "blockNumber": "34440312",
+        "gasUsed": "28318",
+        "gasLimit": "300001",
+        "effectiveGasPrice": "1000000000",
+        "feeWei": "28318000000000",
+        "maxFeePerGas": "1200000000"
+      },
+      "feeBearer": "sender",
+      "confidence": "proven",
+      "senderBalance": {
+        "senderDeltaWei": "-28318000000000",
+        "fromBlock": "34440311",
+        "toBlock": "34440312",
+        "source": "state at block N-1 vs N"
+      },
+      "registryContextOnly": {
+        "beforeWei": "409994793318000000000",
+        "afterWei": "409994793318000000000",
+        "otherPayerTxs": 0
+      },
+      "quotaChargedWei": null,
+      "revertReason": "the sponsor declined in willPay, so the target was never called",
+      "proofLines": [
+        {
+          "name": "Sender balance change",
+          "observed": "0.000028318 PROS left the sender between block 34440311 and 34440312 (state at block N-1 vs N)",
+          "says": "sender paid exactly gasUsed × effectiveGasPrice",
+          "weight": "primary"
+        },
+        {
+          "name": "Sponsor approval log",
+          "observed": "no approval log from 0xfa21…431B",
+          "says": "sponsor did not approve (its approval event is missing)",
+          "weight": "supporting"
+        },
+        {
+          "name": "Sponsor budget before vs after",
+          "observed": "0.018179138 PROS → 0.018179138 PROS (block 34440311 → 34440312)",
+          "says": "budget untouched",
+          "weight": "supporting"
+        },
+        {
+          "name": "Sponsor registry balance (context only)",
+          "observed": "0 PROS left 0xfa21…431B's locked balance in block 34440312",
+          "says": "shared pool: not used as proof (kit rule 3)",
+          "weight": "context"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "order": 6,
+      "boundary": "B",
+      "title": "A clean run(1), sponsored",
+      "why": "An approved sponsored call between the rejected ones: A pays 0, A's budget drops by exactly its reserve.",
+      "actor": "A",
+      "sender": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+      "expect": [
+        "SPONSORED"
+      ],
+      "inputs": {
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+        "value": "0",
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x",
+        "gasLimit": "53477",
+        "maxFeePerGas": "1200000000",
+        "nonce": "14",
+        "type": "0x53"
+      },
+      "prediction": {
+        "verdict": "SPONSORED",
+        "whoPays": "sponsor",
+        "headline": "Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.",
+        "reasons": [
+          "Sponsor policy says: the sponsor approves this exact transaction.",
+          "Budget left: 0.018179138 PROS. This send reserves 0.0000641724 PROS, leaving 0.0181149656 PROS (enough for about 283 more sends of this size)."
+        ],
+        "policyDecision": "Approved",
+        "policy": {
+          "decision": "Approved",
+          "approved": true,
+          "reserveWei": "64172400000000",
+          "remainingWei": "18179138000000000"
+        },
+        "reserveWei": "64172400000000",
+        "atBlock": "34440330"
+      },
+      "estimate": {
+        "budgetWei": "64172400000000",
+        "walletWei": "0",
+        "walletMaxWei": "0",
+        "payerGasWei": "44564000000000",
+        "note": "sponsor pays; the reserve leaves the budget"
+      },
+      "sendStatus": "SENT",
+      "sendPath": "sponsored",
+      "txHash": "0x65b7c02dd17ca4ae398d6efe60646ab42ce9e4971ec3a1b6e1de989b673cd218",
+      "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x65b7c02dd17ca4ae398d6efe60646ab42ce9e4971ec3a1b6e1de989b673cd218",
+      "reproveCommand": "node bin/whopays.mjs prove 0x65b7c02dd17ca4ae398d6efe60646ab42ce9e4971ec3a1b6e1de989b673cd218",
+      "outcome": "SPONSORED_SUCCESS",
+      "quotas": {
+        "A": {
+          "beforeWei": "18179138000000000",
+          "afterWei": "18114965600000000",
+          "fromBlock": "34440342",
+          "toBlock": "34440343"
+        },
+        "B": {
+          "beforeWei": "9465230000000000",
+          "afterWei": "9465230000000000",
+          "fromBlock": "34440342",
+          "toBlock": "34440343"
+        },
+        "C": {
+          "beforeWei": "0",
+          "afterWei": "0",
+          "fromBlock": "34440342",
+          "toBlock": "34440343"
+        }
+      },
+      "checks": {
+        "predictedAsPlanned": true,
+        "predictionMatchedOutcome": true,
+        "sponsoredSuccess": true,
+        "senderPaidNothing": true,
+        "quotaDroppedByOwnReserveOnly": true,
+        "othersQuotaUnchanged": true
+      },
+      "passed": true,
+      "predictionMatched": true,
+      "payerLogs": [
+        {
+          "kind": "QuotaReserved",
+          "approval": true,
+          "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+          "sender": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+          "nonce": "14",
+          "reservedWei": "64172400000000",
+          "remainingWei": "18114965600000000"
+        }
+      ],
+      "receipt": {
+        "status": "success (0x1)",
+        "type": "0x53",
+        "blockNumber": "34440343",
+        "gasUsed": "34266",
+        "gasLimit": "53477",
+        "effectiveGasPrice": "1000000000",
+        "feeWei": "34266000000000",
+        "maxFeePerGas": "1200000000"
+      },
+      "feeBearer": "sponsor",
+      "confidence": "proven",
+      "senderBalance": {
+        "senderDeltaWei": "0",
+        "fromBlock": "34440342",
+        "toBlock": "34440343",
+        "source": "state at block N-1 vs N"
+      },
+      "registryContextOnly": {
+        "beforeWei": "409994793318000000000",
+        "afterWei": "409994759052000000000",
+        "otherPayerTxs": 0
+      },
+      "quotaChargedWei": "64172400000000",
+      "revertReason": null,
+      "proofLines": [
+        {
+          "name": "Sender balance change",
+          "observed": "0 PROS left the sender between block 34440342 and 34440343 (state at block N-1 vs N)",
+          "says": "sender paid no gas",
+          "weight": "primary"
+        },
+        {
+          "name": "Sponsor approval log",
+          "observed": "QuotaReserved from 0xfa21…431B reserving 0.0000641724 PROS",
+          "says": "sponsor approved (willPay returned true)",
+          "weight": "supporting"
+        },
+        {
+          "name": "Sponsor budget before vs after",
+          "observed": "0.018179138 PROS → 0.0181149656 PROS (block 34440342 → 34440343)",
+          "says": "0.0000641724 PROS of budget was used",
+          "weight": "supporting"
+        },
+        {
+          "name": "Sponsor registry balance (context only)",
+          "observed": "0.000034266 PROS left 0xfa21…431B's locked balance in block 34440343",
+          "says": "shared pool: not used as proof (kit rule 3)",
+          "weight": "context"
+        }
+      ]
+    },
+    {
+      "id": "ctl",
+      "order": 7,
+      "boundary": "control",
+      "title": "Account B control: clean run(1), sponsored",
+      "why": "B is untouched by everything above; its own call succeeds and only its own reserve leaves its budget.",
+      "actor": "B",
+      "sender": "0xd0887Ed0876c1e9f9f6561E723baEEfeb76b2265",
+      "expect": [
+        "SPONSORED"
+      ],
+      "inputs": {
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+        "value": "0",
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x",
+        "gasLimit": "53477",
+        "maxFeePerGas": "1200000000",
+        "nonce": "2",
+        "type": "0x53"
+      },
+      "prediction": {
+        "verdict": "SPONSORED",
+        "whoPays": "sponsor",
+        "headline": "Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.",
+        "reasons": [
+          "Sponsor policy says: the sponsor approves this exact transaction.",
+          "Budget left: 0.00946523 PROS. This send reserves 0.0000641724 PROS, leaving 0.0094010576 PROS (enough for about 147 more sends of this size)."
+        ],
+        "policyDecision": "Approved",
+        "policy": {
+          "decision": "Approved",
+          "approved": true,
+          "reserveWei": "64172400000000",
+          "remainingWei": "9465230000000000"
+        },
+        "reserveWei": "64172400000000",
+        "atBlock": "34440358"
+      },
+      "estimate": {
+        "budgetWei": "64172400000000",
+        "walletWei": "0",
+        "walletMaxWei": "0",
+        "payerGasWei": "44564000000000",
+        "note": "sponsor pays; the reserve leaves the budget"
+      },
+      "sendStatus": "SENT",
+      "sendPath": "sponsored",
+      "txHash": "0xfee9fd80507282bd1948c8fef95c967ad6eb43706b43fa1faeb90f3e30898066",
+      "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xfee9fd80507282bd1948c8fef95c967ad6eb43706b43fa1faeb90f3e30898066",
+      "reproveCommand": "node bin/whopays.mjs prove 0xfee9fd80507282bd1948c8fef95c967ad6eb43706b43fa1faeb90f3e30898066",
+      "outcome": "SPONSORED_SUCCESS",
+      "quotas": {
+        "A": {
+          "beforeWei": "18114965600000000",
+          "afterWei": "18114965600000000",
+          "fromBlock": "34440367",
+          "toBlock": "34440368"
+        },
+        "B": {
+          "beforeWei": "9465230000000000",
+          "afterWei": "9401057600000000",
+          "fromBlock": "34440367",
+          "toBlock": "34440368"
+        },
+        "C": {
+          "beforeWei": "0",
+          "afterWei": "0",
+          "fromBlock": "34440367",
+          "toBlock": "34440368"
+        }
+      },
+      "checks": {
+        "predictedAsPlanned": true,
+        "predictionMatchedOutcome": true,
+        "sponsoredSuccess": true,
+        "senderPaidNothing": true,
+        "quotaDroppedByOwnReserveOnly": true,
+        "othersQuotaUnchanged": true
+      },
+      "passed": true,
+      "predictionMatched": true,
+      "payerLogs": [
+        {
+          "kind": "QuotaReserved",
+          "approval": true,
+          "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+          "sender": "0xd0887Ed0876c1e9f9f6561E723baEEfeb76b2265",
+          "nonce": "2",
+          "reservedWei": "64172400000000",
+          "remainingWei": "9401057600000000"
+        }
+      ],
+      "receipt": {
+        "status": "success (0x1)",
+        "type": "0x53",
+        "blockNumber": "34440368",
+        "gasUsed": "34266",
+        "gasLimit": "53477",
+        "effectiveGasPrice": "1000000000",
+        "feeWei": "34266000000000",
+        "maxFeePerGas": "1200000000"
+      },
+      "feeBearer": "sponsor",
+      "confidence": "proven",
+      "senderBalance": {
+        "senderDeltaWei": "0",
+        "fromBlock": "34440367",
+        "toBlock": "34440368",
+        "source": "state at block N-1 vs N"
+      },
+      "registryContextOnly": {
+        "beforeWei": "409994759052000000000",
+        "afterWei": "409994724786000000000",
+        "otherPayerTxs": 0
+      },
+      "quotaChargedWei": "64172400000000",
+      "revertReason": null,
+      "proofLines": [
+        {
+          "name": "Sender balance change",
+          "observed": "0 PROS left the sender between block 34440367 and 34440368 (state at block N-1 vs N)",
+          "says": "sender paid no gas",
+          "weight": "primary"
+        },
+        {
+          "name": "Sponsor approval log",
+          "observed": "QuotaReserved from 0xfa21…431B reserving 0.0000641724 PROS",
+          "says": "sponsor approved (willPay returned true)",
+          "weight": "supporting"
+        },
+        {
+          "name": "Sponsor budget before vs after",
+          "observed": "0.00946523 PROS → 0.0094010576 PROS (block 34440367 → 34440368)",
+          "says": "0.0000641724 PROS of budget was used",
+          "weight": "supporting"
+        },
+        {
+          "name": "Sponsor registry balance (context only)",
+          "observed": "0.000034266 PROS left 0xfa21…431B's locked balance in block 34440368",
+          "says": "shared pool: not used as proof (kit rule 3)",
+          "weight": "context"
+        }
+      ]
+    }
+  ],
+  "stopped": null,
+  "rpcCalls": 285,
+  "verdict": {
+    "cSpoofBlocked": true,
+    "aTamperValueBlocked": true,
+    "aGasCapBlocked": true,
+    "revertChargedToPayerAndQuotaSpent": true,
+    "directWillPaySelfPaidBudgetsUntouched": true,
+    "aSponsoredSuccess": true,
+    "bControlSuccess": true,
+    "bQuotaIntactExceptOwnControl": true,
+    "boundaryA": true,
+    "boundaryB": true,
+    "predictionsMatched": "7/7",
+    "allPassed": true
+  }
+}

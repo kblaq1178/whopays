@@ -57,6 +57,8 @@ async function waitForReceipt(client, hash, timeoutMs) {
  * @param {object} req      { to, data, value?, payer?, payerData?, gas?, maxFeePerGas?,
  *                            selfPay?: boolean   // opt in: if the sponsor won't pay, send a normal tx you pay for
  *                            force?: boolean     // send the 0x53 even if preflight says DECLINED/WILL_FAIL (to prove a boundary)
+ *                            expectVerdicts?: string[] // refuse to send unless preflight's verdict is one of these
+ *                            nonce?: bigint|number     // intended nonce (see preflight)
  *                            maxReserveWei?: bigint, timeoutMs?: number, onStep?: (msg) => void }
  */
 export async function send(client, account, req) {
@@ -64,6 +66,11 @@ export async function send(client, account, req) {
   const maxReserveWei = req.maxReserveWei ?? DEFAULTS.maxReserveWei;
   const pf = await preflight(client, { ...req, from: account.address });
   step(`preflight: ${pf.verdict} — ${pf.headline}`);
+
+  // A scripted run (e.g. npm run boundaries) states the verdict it planned for. Anything else is a surprise: stop.
+  if (Array.isArray(req.expectVerdicts) && !req.expectVerdicts.includes(pf.verdict)) {
+    return { status: SEND_STATUS.NOT_SENT, path: null, reason: `Preflight said ${pf.verdict}, but this step planned for ${req.expectVerdicts.join('/')}. Not sent: ${pf.headline}`, preflight: pf };
+  }
 
   // Pick a path.
   let path = null;

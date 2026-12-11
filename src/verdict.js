@@ -159,9 +159,10 @@ export function decideVerdict(facts) {
   if (policy?.decision) reasons.push(`Sponsor policy says: ${DECISION_WORDS[policy.decision] ?? policy.decision}.`);
 
   // ---- 2. the target call itself would fail ----
-  if (target.ok === false) {
-    const why = explainRevert(target.revertData);
-    reasons.push(`Simulating your call: ${why}.`);
+  // With a sponsor that definitely declines, the decline is what happens on-chain (the target is never
+  // called), so that case falls through to the DECLINED branch below with the revert noted as a reason.
+  if (target.ok === false) reasons.push(`Simulating your call: ${explainRevert(target.revertData)}.`);
+  if (target.ok === false && !(payer && approved === false)) {
     if (payer && approved === true) {
       return done(
         VERDICT.WILL_FAIL,
@@ -203,6 +204,7 @@ export function decideVerdict(facts) {
   }
 
   // ---- 5. sponsor declines (or could not be confirmed) ----
+  if (target.ok === false) reasons.push('The sponsor says no first, so the call itself is never executed on-chain: a forced send lands as a sponsor decline, not as an app revert.');
   if (approved === null) reasons.push('Could not confirm the sponsor would approve (preview unavailable). Treating it as a decline to be safe.');
   if (policy?.decision === 'GasLimitTooHigh' && gas.sponsorCap) {
     advice.push({ code: 'TRIM_GAS_LIMIT', text: `Lower the gas limit to at most ${gas.sponsorCap} (this call needs about ${gas.recommended}).`, suggestedGasLimit: gas.recommended });

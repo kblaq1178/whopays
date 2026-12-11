@@ -1,6 +1,6 @@
 {
   "name": "whopays",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Know who pays before you send. Prove who paid after. Preflight, send and proof for Pharos 0x53 sponsored transactions, built on viem.",
   "type": "module",
   "main": "./src/index.js",
@@ -20,7 +20,8 @@
     "app": "node app/server.mjs",
     "app:mock": "node app/server.mjs --mock",
     "agent": "node agent.mjs",
-    "agent:mock": "node agent.mjs --mock"
+    "agent:mock": "node agent.mjs --mock",
+    "boundaries": "node boundaries.mjs"
   },
   "license": "MIT",
   "dependencies": {

@@ -13,3 +13,5 @@ export { ATLANTIC, CONTRACTS, CHALLENGE_DECISIONS, DEFAULTS } from './constants.
 export { toJson, pros, gwei } from './units.js';
 export { runAgent, AGENT_LIVE_HARD_CAP } from './agent.js';
 export { createMockClient } from './mock.js';
+export { runBoundaries, buildPlan, checkStep, predictionMatched, finalVerdict } from './boundaries.js';
+export { renderBoundariesMarkdown, renderAttributionBlock } from './boundariesReport.js';

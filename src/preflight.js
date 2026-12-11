@@ -16,7 +16,9 @@ export function isChallengeSponsor(client, payer) {
 /**
  * Before signing: will the sponsor pay, what will it cost, and is the gas limit wasting budget?
  * @param {object} client  from createWhoPaysClient()
- * @param {object} req     { from, to, data?, value?, payer?, payerData?, gas?, maxFeePerGas?, maxPriorityFeePerGas?, selfPay? }
+ * @param {object} req     { from, to, data?, value?, payer?, payerData?, gas?, maxFeePerGas?, maxPriorityFeePerGas?, selfPay?, nonce? }
+ *                          nonce: the nonce the caller intends to use. The higher of it and the RPC's
+ *                          pending nonce is used, so back-to-back sends never collide even if the RPC lags.
  */
 export async function preflight(client, req) {
   await client.assertChain();
@@ -40,6 +42,7 @@ export async function preflight(client, req) {
     pendingNonce: hexToBigInt(pendingNonceHex),
     balanceWei: hexToBigInt(balanceHex),
   };
+  const nonce = req.nonce !== undefined && req.nonce !== null && BigInt(req.nonce) > senderState.pendingNonce ? BigInt(req.nonce) : senderState.pendingNonce;
   const blockNumber = hexToBigInt(block.number);
   const baseFeeWei = block.baseFeePerGas ? hexToBigInt(block.baseFeePerGas) : hexToBigInt(gasPriceHex);
 
@@ -119,7 +122,7 @@ export async function preflight(client, req) {
   const ctx = {
     chainId: BigInt(ATLANTIC.chainId),
     sender,
-    nonce: senderState.pendingNonce,
+    nonce,
     gasLimit: gas.chosen,
     maxFeePerGas,
     effectivePriorityFeePerGas: effectivePriority,
@@ -172,7 +175,7 @@ export async function preflight(client, req) {
     senderState,
     tx: {
       chainId: ATLANTIC.chainId,
-      nonce: senderState.pendingNonce,
+      nonce,
       to,
       value,
       data,

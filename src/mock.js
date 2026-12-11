@@ -61,7 +61,8 @@ export function createMockClient({ accounts = {}, latencyMs = 0, startBlock = 34
     return [0, reserve, available];
   }
   const runInput = (data) => (String(data).toLowerCase().startsWith('0xa444f5e9') ? BigInt(`0x${data.slice(10) || '0'}`) : null);
-  const reverts = (to, data) => low(to) === APP && runInput(data) === 0n;
+  // ReferenceApp.run is non-payable, so a call that carries value reverts too.
+  const reverts = (to, data, value = 0) => low(to) === APP && (runInput(data) === 0n || BigInt(value ?? 0) !== 0n);
   const revertErr = () => Object.assign(new Error('execution reverted'), { data: '0xaf458c07', details: 'execution reverted' });
 
   function mine(entry) {
@@ -137,12 +138,13 @@ export function createMockClient({ accounts = {}, latencyMs = 0, startBlock = 34
       }
       case 'eth_call': {
         const c = params[0];
-        if (reverts(c.to, c.data)) throw revertErr();
+        if (reverts(c.to, c.data, c.value)) throw revertErr();
+        if (low(c.to) === CS) return encodeAbiParameters([{ type: 'bool' }], [false]); // direct willPay from a stranger: false
         return '0x';
       }
       case 'eth_estimateGas': {
         const c = params[0];
-        if (reverts(c.to, c.data)) throw revertErr();
+        if (reverts(c.to, c.data, c.value)) throw revertErr();
         if (c.payer) {
           if (low(c.payer) !== CS) throw new Error('execution reverted');
           const [d] = evaluate({ chainId: 688689n, sender: c.from, gasLimit: BigInt(c.gas ?? 300000), maxFeePerGas: BigInt(c.maxFeePerGas ?? GWEI), calls: [{ to: c.to, value: BigInt(c.value ?? 0), data: c.data }] });
@@ -159,7 +161,7 @@ export function createMockClient({ accounts = {}, latencyMs = 0, startBlock = 34
     }
   };
 
-  const readContract = async ({ address, functionName, args = [], block: tag }) => {
+  const readContract = async ({ address, functionName, args = [], block: tag, from }) => {
     calls += 1;
     if (latencyMs) await sleep(latencyMs / 2);
     const a = low(address);
@@ -174,7 +176,10 @@ export function createMockClient({ accounts = {}, latencyMs = 0, startBlock = 34
         case 'granted': return Boolean(state.granted[low(args[0])]);
         case 'remainingBudgetWei': return at(tag).budgets.get(low(args[0])) ?? 0n;
         case 'checkPayment': return evaluate(args[0]);
-        case 'willPay': return evaluate(args[0])[0] === 0;
+        case 'allowedTarget': return getAddress(CONTRACTS.referenceApp);
+        case 'allowedSelector': return '0xa444f5e9';
+        case 'paused': return false;
+        case 'willPay': return (!from || low(from) === low(args[0].sender)) && evaluate(args[0])[0] === 0; // ctx.sender must be msg.sender
         default: break;
       }
     }

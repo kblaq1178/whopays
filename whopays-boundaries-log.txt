@@ -1,0 +1,135 @@
+WhoPays boundaries — predict, send, prove (Pharos "Build Gasless" Boundary A, Boundary B, Account B control)
+Mode: BROADCAST (sends transactions) · 2026-12-11T19:32:03.121Z
+RPC: public https://atlantic.dplabs-internal.com · sponsor 0xfa219F1493D5ee63cEbC266327E40F0A299D431B
+Account A: 0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8
+Account B: 0xd0887Ed0876c1e9f9f6561E723baEEfeb76b2265
+Account C: 0x61A7050b50E84D25f26d70aBB13a7F1875013Ad2
+
+[1. a1 · Boundary A] C claims A's identity in payerData
+  … preflight: DECLINED — Declined: the sponsor won't pay. If you sent it anyway it would still land as a failed transaction and charge you up to 0.0000641724 PROS. Paying it yourself instead costs about 0.000029022 PROS.
+  … sending 0x53 sponsored tx 0xb21a56f08be65200458fd69bd4b0ee607efdeedcb1b56afcd97d661ec2bd2b2c
+  … proved: DECLINED_SENDER_PAID — who paid: sender
+  WhoPays predicts: DECLINED (who pays: you (if sent anyway)) — Declined: the sponsor won't pay. If you sent it anyway it would still land as a failed transaction and charge you up to 0.0000641724 PROS. Paying it yourself instead costs about 0.000029022 PROS.
+  sponsor policy: InsufficientBudget · gas 53477 × 1.2 gwei = reserve 0.0000641724 PROS
+  plan: DECLINED/BLOCKED · prediction as planned · est. budget 0 PROS, wallet ~0.00003 PROS (max 0.0000641724 PROS)
+  tx: https://atlantic.pharosscan.xyz/tx/0xb21a56f08be65200458fd69bd4b0ee607efdeedcb1b56afcd97d661ec2bd2b2c
+  proved: DECLINED_SENDER_PAID · who paid: sender (proven) · gas 29120 × 1 gwei = 0.00002912 PROS · sender Δ -0.00002912 PROS
+  quota A: 0.0182433104 PROS → 0.0182433104 PROS (block 34440208 → 34440209) unchanged
+  quota B: 0.00946523 PROS → 0.00946523 PROS (block 34440208 → 34440209) unchanged
+  quota C: 0 PROS → 0 PROS (block 34440208 → 34440209) unchanged
+  PASS · prediction DECLINED → on-chain DECLINED_SENDER_PAID: matched
+
+[2. b1 · Boundary B] A run(0): sponsor approves, app reverts
+  … preflight: WILL_FAIL — Don't send: the sponsor would approve, your call would then revert, and 0.0000641724 PROS of sponsor budget (gas limit 53477 × 1.2 gwei) would be burned for a failed transaction.
+  … sending 0x53 sponsored tx 0x362dce83702c3821f5eff65ef3b858c6dfe3d4709037051e2e428610762bf7d9
+  … proved: SPONSORED_TARGET_REVERTED — who paid: sponsor
+  WhoPays predicts: WILL_FAIL (who pays: sponsor (for nothing)) — Don't send: the sponsor would approve, your call would then revert, and 0.0000641724 PROS of sponsor budget (gas limit 53477 × 1.2 gwei) would be burned for a failed transaction.
+  sponsor policy: Approved · gas 53477 × 1.2 gwei = reserve 0.0000641724 PROS
+  reserve: WhoPays 0.0000641724 PROS vs kit-style 0.0015 PROS (150000 gas × eth_gasPrice 10 gwei)
+  plan: WILL_FAIL · prediction as planned · est. budget 0.0000641724 PROS, wallet ~0 PROS (max 0 PROS)
+  tx: https://atlantic.pharosscan.xyz/tx/0x362dce83702c3821f5eff65ef3b858c6dfe3d4709037051e2e428610762bf7d9
+  proved: SPONSORED_TARGET_REVERTED · who paid: sponsor (proven) · gas 34233 × 1 gwei = 0.000034233 PROS · sender Δ 0 PROS
+  quota A: 0.0182433104 PROS → 0.018179138 PROS (block 34440235 → 34440236) (−0.0000641724 PROS)
+  quota B: 0.00946523 PROS → 0.00946523 PROS (block 34440235 → 34440236) unchanged
+  quota C: 0 PROS → 0 PROS (block 34440235 → 34440236) unchanged
+  revert cost: payer paid 0.000034233 PROS real gas; A's quota lost 0.0000641724 PROS (the kit's sizing would have burned 0.0015 PROS)
+  PASS · prediction WILL_FAIL → on-chain SPONSORED_TARGET_REVERTED: matched
+
+[3. a2 · Boundary A] A tampers with the call: value = 1 wei
+  … preflight: DECLINED — Declined: the sponsor won't pay. If you sent it anyway it would still land as a failed transaction and charge you up to 0.0000641724 PROS.
+  … sending 0x53 sponsored tx 0xda849deb1cf6d386fd8285a1c2561a8492b358a6f502104c747d4827dd8684c4
+  … proved: DECLINED_SENDER_PAID — who paid: sender
+  WhoPays predicts: DECLINED (who pays: you (if sent anyway)) — Declined: the sponsor won't pay. If you sent it anyway it would still land as a failed transaction and charge you up to 0.0000641724 PROS.
+  sponsor policy: NonZeroValue · gas 53477 × 1.2 gwei = reserve 0.0000641724 PROS
+  plan: DECLINED/BLOCKED · prediction as planned · est. budget 0 PROS, wallet ~0.00003 PROS (max 0.0000641724 PROS)
+  tx: https://atlantic.pharosscan.xyz/tx/0xda849deb1cf6d386fd8285a1c2561a8492b358a6f502104c747d4827dd8684c4
+  proved: DECLINED_SENDER_PAID · who paid: sender (proven) · gas 27399 × 1 gwei = 0.000027399 PROS · sender Δ -0.000027399 PROS
+  quota A: 0.018179138 PROS → 0.018179138 PROS (block 34440263 → 34440264) unchanged
+  quota B: 0.00946523 PROS → 0.00946523 PROS (block 34440263 → 34440264) unchanged
+  quota C: 0 PROS → 0 PROS (block 34440263 → 34440264) unchanged
+  PASS · prediction DECLINED → on-chain DECLINED_SENDER_PAID: matched
+
+[4. b2 · Boundary B] A calls willPay directly (self-paid type 0x2), claiming to be B
+  … preflight: YOU_PAY — You pay: about 0.000037805 PROS (at most 0.0000544392 PROS).
+  … sending normal (self-paid) tx 0xdca8471ee10280377364f26218ec79076cfbe3a28e148b6b87e0accada8dd2f8
+  … proved: SELF_PAID_SUCCESS — who paid: sender
+  WhoPays predicts: YOU_PAY (who pays: you) — You pay: about 0.000037805 PROS (at most 0.0000544392 PROS).
+  willPay(ctx claiming B) called as A returns: false
+  plan: YOU_PAY · prediction as planned · est. budget 0 PROS, wallet ~0.000037805 PROS (max 0.0000544392 PROS)
+  tx: https://atlantic.pharosscan.xyz/tx/0xdca8471ee10280377364f26218ec79076cfbe3a28e148b6b87e0accada8dd2f8
+  proved: SELF_PAID_SUCCESS · who paid: sender (proven) · gas 28720 × 1 gwei = 0.00002872 PROS · sender Δ -0.00002872 PROS
+  quota A: 0.018179138 PROS → 0.018179138 PROS (block 34440288 → 34440289) unchanged
+  quota B: 0.00946523 PROS → 0.00946523 PROS (block 34440288 → 34440289) unchanged
+  quota C: 0 PROS → 0 PROS (block 34440288 → 34440289) unchanged
+  PASS · prediction YOU_PAY → on-chain SELF_PAID_SUCCESS: matched
+
+[5. a3 · Boundary A] A asks for gasLimit 300001 (sponsor cap 300000)
+  … preflight: DECLINED — Declined: the sponsor won't pay. If you sent it anyway it would still land as a failed transaction and charge you up to 0.0003600012 PROS. Paying it yourself instead costs about 0.000029022 PROS.
+  … sending 0x53 sponsored tx 0x54f57d97e1fe435c6436f73d7375c9a6ec4e499334434559c34bf58e5fdc8e93
+  … proved: DECLINED_SENDER_PAID — who paid: sender
+  WhoPays predicts: DECLINED (who pays: you (if sent anyway)) — Declined: the sponsor won't pay. If you sent it anyway it would still land as a failed transaction and charge you up to 0.0003600012 PROS. Paying it yourself instead costs about 0.000029022 PROS.
+  sponsor policy: GasLimitTooHigh · gas 300001 × 1.2 gwei = reserve 0.0003600012 PROS
+  plan: DECLINED/BLOCKED · prediction as planned · est. budget 0 PROS, wallet ~0.00003 PROS (max 0.0003600012 PROS)
+  tx: https://atlantic.pharosscan.xyz/tx/0x54f57d97e1fe435c6436f73d7375c9a6ec4e499334434559c34bf58e5fdc8e93
+  proved: DECLINED_SENDER_PAID · who paid: sender (proven) · gas 28318 × 1 gwei = 0.000028318 PROS · sender Δ -0.000028318 PROS
+  quota A: 0.018179138 PROS → 0.018179138 PROS (block 34440311 → 34440312) unchanged
+  quota B: 0.00946523 PROS → 0.00946523 PROS (block 34440311 → 34440312) unchanged
+  quota C: 0 PROS → 0 PROS (block 34440311 → 34440312) unchanged
+  PASS · prediction DECLINED → on-chain DECLINED_SENDER_PAID: matched
+
+[6. b3 · Boundary B] A clean run(1), sponsored
+  … preflight: SPONSORED — Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.
+  … sending 0x53 sponsored tx 0x65b7c02dd17ca4ae398d6efe60646ab42ce9e4971ec3a1b6e1de989b673cd218
+  … proved: SPONSORED_SUCCESS — who paid: sponsor
+  WhoPays predicts: SPONSORED (who pays: sponsor) — Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.
+  sponsor policy: Approved · gas 53477 × 1.2 gwei = reserve 0.0000641724 PROS
+  plan: SPONSORED · prediction as planned · est. budget 0.0000641724 PROS, wallet ~0 PROS (max 0 PROS)
+  tx: https://atlantic.pharosscan.xyz/tx/0x65b7c02dd17ca4ae398d6efe60646ab42ce9e4971ec3a1b6e1de989b673cd218
+  proved: SPONSORED_SUCCESS · who paid: sponsor (proven) · gas 34266 × 1 gwei = 0.000034266 PROS · sender Δ 0 PROS
+  quota A: 0.018179138 PROS → 0.0181149656 PROS (block 34440342 → 34440343) (−0.0000641724 PROS)
+  quota B: 0.00946523 PROS → 0.00946523 PROS (block 34440342 → 34440343) unchanged
+  quota C: 0 PROS → 0 PROS (block 34440342 → 34440343) unchanged
+  PASS · prediction SPONSORED → on-chain SPONSORED_SUCCESS: matched
+
+[7. ctl · Boundary control] Account B control: clean run(1), sponsored
+  … preflight: SPONSORED — Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.
+  … sending 0x53 sponsored tx 0xfee9fd80507282bd1948c8fef95c967ad6eb43706b43fa1faeb90f3e30898066
+  … proved: SPONSORED_SUCCESS — who paid: sponsor
+  WhoPays predicts: SPONSORED (who pays: sponsor) — Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.
+  sponsor policy: Approved · gas 53477 × 1.2 gwei = reserve 0.0000641724 PROS
+  plan: SPONSORED · prediction as planned · est. budget 0.0000641724 PROS, wallet ~0 PROS (max 0 PROS)
+  tx: https://atlantic.pharosscan.xyz/tx/0xfee9fd80507282bd1948c8fef95c967ad6eb43706b43fa1faeb90f3e30898066
+  proved: SPONSORED_SUCCESS · who paid: sponsor (proven) · gas 34266 × 1 gwei = 0.000034266 PROS · sender Δ 0 PROS
+  quota A: 0.0181149656 PROS → 0.0181149656 PROS (block 34440367 → 34440368) unchanged
+  quota B: 0.00946523 PROS → 0.0094010576 PROS (block 34440367 → 34440368) (−0.0000641724 PROS)
+  quota C: 0 PROS → 0 PROS (block 34440367 → 34440368) unchanged
+  PASS · prediction SPONSORED → on-chain SPONSORED_SUCCESS: matched
+
+======================================================================
+Snapshots: start block 34440199, end block 34440385
+  A: wallet 0.019888527 PROS → 0.01980409 PROS · quota 0.0182433104 PROS → 0.0181149656 PROS · granted true
+  B: wallet 0.019979 PROS → 0.019979 PROS · quota 0.00946523 PROS → 0.0094010576 PROS · granted true
+  C: wallet 0.01994988 PROS → 0.01992076 PROS · quota 0 PROS → 0 PROS · granted false
+Estimated cost of the plan (from the predictions):
+  A: sponsor budget 0.0001283448 PROS · wallet ~0.000097805 PROS (worst case 0.0004786128 PROS)
+  B: sponsor budget 0.0000641724 PROS · wallet ~0 PROS (worst case 0 PROS)
+  C: sponsor budget 0 PROS · wallet ~0.00003 PROS (worst case 0.0000641724 PROS)
+  total: budget 0.0001925172 PROS · wallet ~0.000127805 PROS (worst case 0.0005427852 PROS)
+Verdict: {
+  "cSpoofBlocked": true,
+  "aTamperValueBlocked": true,
+  "aGasCapBlocked": true,
+  "revertChargedToPayerAndQuotaSpent": true,
+  "directWillPaySelfPaidBudgetsUntouched": true,
+  "aSponsoredSuccess": true,
+  "bControlSuccess": true,
+  "bQuotaIntactExceptOwnControl": true,
+  "boundaryA": true,
+  "boundaryB": true,
+  "predictionsMatched": "7/7",
+  "allPassed": true
+}
+RPC calls used: 285
+
+Wrote evidence/whopays-boundaries.json, evidence/BOUNDARIES.md and the generated table in docs/FEE_ATTRIBUTION.md.
+Paste whopays-boundaries-log.txt back into the chat (it contains no keys).
