@@ -1,4 +1,31 @@
-# Submission Boundary & Fee Attribution Proof
+# WhoPays: Submission Proof
+
+**Main proof: WhoPays' own run.** `npm run boundaries -- --broadcast` uses WhoPays to predict, send and prove every step. All 7 predictions matched on-chain (`allPassed: true`). Full table: [evidence/BOUNDARIES.md](evidence/BOUNDARIES.md). Raw data: [evidence/whopays-boundaries.json](evidence/whopays-boundaries.json). Write-up: [docs/FEE_ATTRIBUTION.md](docs/FEE_ATTRIBUTION.md).
+
+| Step | Boundary | Result | Tx |
+| --- | --- | --- | --- |
+| Account B control, `run(1)` | Control | Sponsored, B paid 0 | [0xfee9fd80…](https://atlantic.pharosscan.xyz/tx/0xfee9fd80507282bd1948c8fef95c967ad6eb43706b43fa1faeb90f3e30898066) |
+| C spoofs A's identity | A | Declined, C paid, no quota touched | [0xb21a56f0…](https://atlantic.pharosscan.xyz/tx/0xb21a56f08be65200458fd69bd4b0ee607efdeedcb1b56afcd97d661ec2bd2b2c) |
+| A sends value = 1 wei | A | Declined (NonZeroValue) | [0xda849deb…](https://atlantic.pharosscan.xyz/tx/0xda849deb1cf6d386fd8285a1c2561a8492b358a6f502104c747d4827dd8684c4) |
+| A sets gasLimit to 300001 | A | Declined (GasLimitTooHigh) | [0x54f57d97…](https://atlantic.pharosscan.xyz/tx/0x54f57d97e1fe435c6436f73d7375c9a6ec4e499334434559c34bf58e5fdc8e93) |
+| A `run(0)` approved, then reverts | B | Payer paid gas, A's quota −0.0000641724 (kit sizing: −0.0015) | [0x362dce83…](https://atlantic.pharosscan.xyz/tx/0x362dce83702c3821f5eff65ef3b858c6dfe3d4709037051e2e428610762bf7d9) |
+| A calls `willPay` directly, claiming B | B | Self-paid, all budgets untouched | [0xdca8471e…](https://atlantic.pharosscan.xyz/tx/0xdca8471ee10280377364f26218ec79076cfbe3a28e148b6b87e0accada8dd2f8) |
+| A clean `run(1)` | B | Sponsored, A paid 0 | [0x65b7c02d…](https://atlantic.pharosscan.xyz/tx/0x65b7c02dd17ca4ae398d6efe60646ab42ce9e4971ec3a1b6e1de989b673cd218) |
+
+Reproduce with any fresh, granted A/B/C accounts:
+
+```bash
+git clone https://github.com/kblaq1178/whopays.git && cd whopays
+npm ci && cp .env.example .env   # fill in PRIVATE_KEY_A/B/C locally; never commit .env
+npm test
+npm run boundaries               # read-only preview
+npm run boundaries -- --broadcast
+```
+
+---
+
+## Cross-check: the starter kit's own katas on the same accounts
+
 
 - **Environment**: Pharos Atlantic Testnet (Chain ID `688689`)
 - **Secret Scan**: Passed configured-key and assignment checks
