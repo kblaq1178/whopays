@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>WhoPays — Know who pays before you send</title>
+  <link rel="preload" href="/fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="wordmark" href="#top"><span class="sq"></span>WhoPays</a>
+      <div class="meta" id="meta">Pharos Atlantic</div>
+      <div class="status" id="status"><span class="dot"></span><span id="statusText">Connecting</span></div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-title" data-reveal>
+        <h1>Who pays<span class="qbox">?</span></h1>
+        <p class="lede">Know who pays before you send.<br /><span class="soft">Prove who paid after.</span></p>
+      </div>
+      <dl class="stats" data-reveal data-i="1">
+        <div><dt>Block</dt><dd class="mono" id="statBlock">—</dd></div>
+        <div><dt>Base fee</dt><dd class="mono" id="statFee">—</dd></div>
+        <div><dt>Sponsor</dt><dd class="mono" id="statSponsor">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="section wrap" id="accounts">
+      <div class="section-head" data-reveal>
+        <h2>Accounts</h2>
+        <div class="controls">
+          <div class="seg" id="seg" data-v="run1" role="radiogroup" aria-label="Call">
+            <button class="seg-btn on" data-call="run1" role="radio" aria-checked="true">run(1)</button>
+            <button class="seg-btn" data-call="run0" role="radio" aria-checked="false">run(0)</button>
+          </div>
+          <label class="switch"><input type="checkbox" id="padded" /><span class="track"><span class="knob"></span></span><span class="switch-label">Padded gas</span></label>
+          <button class="pill" id="checkAll">Check all</button>
+        </div>
+      </div>
+      <div class="ledger" id="ledger"></div>
+    </section>
+
+    <section class="section wrap" id="receipt">
+      <div class="section-head" data-reveal>
+        <h2>Receipt</h2>
+        <form class="prove-form" id="proveForm" autocomplete="off">
+          <input class="mono" id="hashInput" placeholder="Paste a tx hash" spellcheck="false" />
+          <button class="pill" type="submit">Prove</button>
+        </form>
+      </div>
+      <div class="chips" id="chips" data-reveal data-i="1"></div>
+      <div class="card receipt" id="receiptBody" data-reveal data-i="2">
+        <div class="empty">
+          <div class="empty-big">Nothing proven yet.</div>
+          <p>Send from a card, or pick a saved transaction above. You get who paid, the evidence, and how much of the reservation was padding.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="agent">
+      <div class="card dark agent-card" data-reveal>
+        <div class="agent-left">
+          <h2>An agent that checks before it signs.</h2>
+          <p class="body">Preflight, decide, send, prove, update the budget. It stops before the budget runs out.</p>
+          <div class="agent-controls">
+            <div class="stepper"><span class="lbl">Calls</span><button type="button" id="callsDown" aria-label="fewer">−</button><span class="mono" id="callsVal">5</span><button type="button" id="callsUp" aria-label="more">+</button></div>
+            <div class="stepper"><span class="lbl">Allowance</span><span class="mono" id="allowVal">0.0002</span><span class="lbl">PROS</span></div>
+          </div>
+          <div class="agent-checks">
+            <label class="check"><input type="checkbox" id="agentSelfPay" /><span class="box"></span>Allow self-pay</label>
+            <label class="check" id="liveWrap"><input type="checkbox" id="agentLive" /><span class="box"></span>Live <span class="dim">(max 3)</span></label>
+          </div>
+          <button class="pill pill-inv" id="runAgent">Run agent</button>
+          <div class="meter">
+            <div class="meter-row"><span>Allowance used</span><span class="mono" id="mUsed">0 PROS</span></div>
+            <div class="meter-bar"><span id="mBar"></span></div>
+            <div class="meter-stats"><span>Tasks <b class="mono" id="mDone">0</b></span><span>You paid <b class="mono" id="mPaid">0</b></span><span>Sponsor left <b class="mono" id="mLeft">—</b></span></div>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="term-head"><span class="live-dot" id="termDot"></span>Agent log<span class="term-mode" id="termMode">dry run</span></div>
+          <div class="term-body mono" id="termBody"><div class="term-idle">Press “Run agent”. Every step streams here.</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <span>WhoPays</span><span>Keys never leave your PC · served from 127.0.0.1</span>
+  </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-kicker" id="modalKicker"></div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+      <label class="modal-type" id="modalTypeWrap" hidden><span>Type <b class="mono">CHARGE ME</b> to continue</span><input class="mono" id="modalType" autocomplete="off" /></label>
+      <div class="modal-actions"><button class="pill pill-ghost-inv" id="modalCancel">Cancel</button><button class="pill pill-inv" id="modalOk" disabled></button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

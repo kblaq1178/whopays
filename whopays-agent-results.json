@@ -1,0 +1,300 @@
+{
+  "done": 3,
+  "calls": 5,
+  "stopReason": "STOP: this send would take my spending to 0.0002566896 PROS, above my allowance of 0.0002 PROS.",
+  "model": {
+    "allowanceWei": "200000000000000",
+    "usedWei": "192517200000000",
+    "senderPaidWei": "0",
+    "sponsorRemainingWei": "19743310400000000",
+    "done": 3,
+    "liveSends": 3
+  },
+  "events": [
+    {
+      "seq": 1,
+      "at": "2026-12-11T18:30:59.092Z",
+      "kind": "start",
+      "text": "Goal: call run(1) 5 times as 0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8. Mode: LIVE (at most 3 sponsored sends). My allowance: 0.0002 PROS.",
+      "model": {
+        "allowanceWei": "200000000000000",
+        "usedWei": "0",
+        "senderPaidWei": "0",
+        "sponsorRemainingWei": null,
+        "done": 0,
+        "liveSends": 0
+      }
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-11T18:30:59.094Z",
+      "kind": "think",
+      "text": "Task 1/5: before I sign anything, I ask who would pay."
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-11T18:31:10.227Z",
+      "kind": "check",
+      "text": "Preflight says SPONSORED: Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.",
+      "verdict": "SPONSORED",
+      "reserveWei": "180000000000000",
+      "gas": "150000",
+      "recommendedGas": "53477",
+      "model": {
+        "allowanceWei": "200000000000000",
+        "usedWei": "0",
+        "senderPaidWei": "0",
+        "sponsorRemainingWei": "19935827600000000",
+        "done": 0,
+        "liveSends": 0
+      }
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-11T18:31:10.236Z",
+      "kind": "decide",
+      "text": "TRIM: my gas limit 150000 is padded. The sponsor reserves gasLimit × maxFee up front, so I trim to 53477 and save 0.0001158276 PROS of budget per send. Checking again.",
+      "decision": "trim",
+      "from": "150000",
+      "to": "53477"
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-11T18:31:18.230Z",
+      "kind": "check",
+      "text": "Preflight says SPONSORED: Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.",
+      "verdict": "SPONSORED",
+      "reserveWei": "64172400000000",
+      "gas": "53477",
+      "recommendedGas": "53477",
+      "model": {
+        "allowanceWei": "200000000000000",
+        "usedWei": "0",
+        "senderPaidWei": "0",
+        "sponsorRemainingWei": "19935827600000000",
+        "done": 0,
+        "liveSends": 0
+      }
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-11T18:31:18.244Z",
+      "kind": "decide",
+      "text": "SEND SPONSORED: the sponsor approves, reserve 0.0000641724 PROS, I pay 0. About 309 sends would be left after this one.",
+      "decision": "sponsored"
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-11T18:31:39.913Z",
+      "kind": "send",
+      "text": "Sent 0xdd3e172c065ff79ed2c24e58328be9849e2a7223a8c03e2a3dfc43fde3b48d7b",
+      "txHash": "0xdd3e172c065ff79ed2c24e58328be9849e2a7223a8c03e2a3dfc43fde3b48d7b",
+      "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xdd3e172c065ff79ed2c24e58328be9849e2a7223a8c03e2a3dfc43fde3b48d7b"
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-11T18:31:39.925Z",
+      "kind": "proof",
+      "text": "Proved: SPONSORED_SUCCESS. Who paid: sponsor. Padding: 46.6% of the reserve.",
+      "outcome": "SPONSORED_SUCCESS",
+      "whoPaid": "sponsor",
+      "txHash": "0xdd3e172c065ff79ed2c24e58328be9849e2a7223a8c03e2a3dfc43fde3b48d7b",
+      "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xdd3e172c065ff79ed2c24e58328be9849e2a7223a8c03e2a3dfc43fde3b48d7b",
+      "paddingWastePct": 46.6
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-11T18:31:39.934Z",
+      "kind": "model",
+      "text": "Budget model: I've used 0.0000641724 PROS of my 0.0002 PROS allowance; sponsor budget ≈ 0.0198716552 PROS.",
+      "model": {
+        "allowanceWei": "200000000000000",
+        "usedWei": "64172400000000",
+        "senderPaidWei": "0",
+        "sponsorRemainingWei": "19871655200000000",
+        "done": 1,
+        "liveSends": 1
+      }
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-11T18:31:39.946Z",
+      "kind": "think",
+      "text": "Task 2/5: before I sign anything, I ask who would pay."
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-11T18:31:47.956Z",
+      "kind": "check",
+      "text": "Preflight says SPONSORED: Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.",
+      "verdict": "SPONSORED",
+      "reserveWei": "64172400000000",
+      "gas": "53477",
+      "recommendedGas": "53477",
+      "model": {
+        "allowanceWei": "200000000000000",
+        "usedWei": "64172400000000",
+        "senderPaidWei": "0",
+        "sponsorRemainingWei": "19871655200000000",
+        "done": 1,
+        "liveSends": 1
+      }
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-11T18:31:47.964Z",
+      "kind": "decide",
+      "text": "SEND SPONSORED: the sponsor approves, reserve 0.0000641724 PROS, I pay 0. About 308 sends would be left after this one.",
+      "decision": "sponsored"
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-11T18:32:08.693Z",
+      "kind": "send",
+      "text": "Sent 0x1bbd25f3064ffff9cc75eba890d4477d2bb8b10893a52e2cb2acf0274bf4bcde",
+      "txHash": "0x1bbd25f3064ffff9cc75eba890d4477d2bb8b10893a52e2cb2acf0274bf4bcde",
+      "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x1bbd25f3064ffff9cc75eba890d4477d2bb8b10893a52e2cb2acf0274bf4bcde"
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-11T18:32:08.700Z",
+      "kind": "proof",
+      "text": "Proved: SPONSORED_SUCCESS. Who paid: sponsor. Padding: 46.6% of the reserve.",
+      "outcome": "SPONSORED_SUCCESS",
+      "whoPaid": "sponsor",
+      "txHash": "0x1bbd25f3064ffff9cc75eba890d4477d2bb8b10893a52e2cb2acf0274bf4bcde",
+      "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x1bbd25f3064ffff9cc75eba890d4477d2bb8b10893a52e2cb2acf0274bf4bcde",
+      "paddingWastePct": 46.6
+    },
+    {
+      "seq": 15,
+      "at": "2026-12-11T18:32:08.709Z",
+      "kind": "model",
+      "text": "Budget model: I've used 0.0001283448 PROS of my 0.0002 PROS allowance; sponsor budget ≈ 0.0198074828 PROS.",
+      "model": {
+        "allowanceWei": "200000000000000",
+        "usedWei": "128344800000000",
+        "senderPaidWei": "0",
+        "sponsorRemainingWei": "19807482800000000",
+        "done": 2,
+        "liveSends": 2
+      }
+    },
+    {
+      "seq": 16,
+      "at": "2026-12-11T18:32:08.715Z",
+      "kind": "think",
+      "text": "Task 3/5: before I sign anything, I ask who would pay."
+    },
+    {
+      "seq": 17,
+      "at": "2026-12-11T18:32:17.124Z",
+      "kind": "check",
+      "text": "Preflight says SPONSORED: Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.",
+      "verdict": "SPONSORED",
+      "reserveWei": "64172400000000",
+      "gas": "53477",
+      "recommendedGas": "53477",
+      "model": {
+        "allowanceWei": "200000000000000",
+        "usedWei": "128344800000000",
+        "senderPaidWei": "0",
+        "sponsorRemainingWei": "19807482800000000",
+        "done": 2,
+        "liveSends": 2
+      }
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-11T18:32:17.133Z",
+      "kind": "decide",
+      "text": "SEND SPONSORED: the sponsor approves, reserve 0.0000641724 PROS, I pay 0. About 307 sends would be left after this one.",
+      "decision": "sponsored"
+    },
+    {
+      "seq": 19,
+      "at": "2026-12-11T18:32:36.440Z",
+      "kind": "send",
+      "text": "Sent 0x5bf45729101dd97fff882cce80e951c63f4ed486891cb29299f1edb803e76a09",
+      "txHash": "0x5bf45729101dd97fff882cce80e951c63f4ed486891cb29299f1edb803e76a09",
+      "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x5bf45729101dd97fff882cce80e951c63f4ed486891cb29299f1edb803e76a09"
+    },
+    {
+      "seq": 20,
+      "at": "2026-12-11T18:32:36.443Z",
+      "kind": "proof",
+      "text": "Proved: SPONSORED_SUCCESS. Who paid: sponsor. Padding: 46.6% of the reserve.",
+      "outcome": "SPONSORED_SUCCESS",
+      "whoPaid": "sponsor",
+      "txHash": "0x5bf45729101dd97fff882cce80e951c63f4ed486891cb29299f1edb803e76a09",
+      "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x5bf45729101dd97fff882cce80e951c63f4ed486891cb29299f1edb803e76a09",
+      "paddingWastePct": 46.6
+    },
+    {
+      "seq": 21,
+      "at": "2026-12-11T18:32:36.448Z",
+      "kind": "model",
+      "text": "Budget model: I've used 0.0001925172 PROS of my 0.0002 PROS allowance; sponsor budget ≈ 0.0197433104 PROS.",
+      "model": {
+        "allowanceWei": "200000000000000",
+        "usedWei": "192517200000000",
+        "senderPaidWei": "0",
+        "sponsorRemainingWei": "19743310400000000",
+        "done": 3,
+        "liveSends": 3
+      }
+    },
+    {
+      "seq": 22,
+      "at": "2026-12-11T18:32:36.462Z",
+      "kind": "think",
+      "text": "Task 4/5: before I sign anything, I ask who would pay."
+    },
+    {
+      "seq": 23,
+      "at": "2026-12-11T18:32:45.011Z",
+      "kind": "check",
+      "text": "Preflight says SPONSORED: Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.",
+      "verdict": "SPONSORED",
+      "reserveWei": "64172400000000",
+      "gas": "53477",
+      "recommendedGas": "53477",
+      "model": {
+        "allowanceWei": "200000000000000",
+        "usedWei": "192517200000000",
+        "senderPaidWei": "0",
+        "sponsorRemainingWei": "19743310400000000",
+        "done": 3,
+        "liveSends": 3
+      }
+    },
+    {
+      "seq": 24,
+      "at": "2026-12-11T18:32:45.020Z",
+      "kind": "stop",
+      "text": "STOP: this send would take my spending to 0.0002566896 PROS, above my allowance of 0.0002 PROS.",
+      "model": {
+        "allowanceWei": "200000000000000",
+        "usedWei": "192517200000000",
+        "senderPaidWei": "0",
+        "sponsorRemainingWei": "19743310400000000",
+        "done": 3,
+        "liveSends": 3
+      }
+    },
+    {
+      "seq": 25,
+      "at": "2026-12-11T18:32:45.042Z",
+      "kind": "done",
+      "text": "Finished 3/5 tasks. Sponsor budget used: 0.0001925172 PROS. You paid: 0 PROS.",
+      "model": {
+        "allowanceWei": "200000000000000",
+        "usedWei": "192517200000000",
+        "senderPaidWei": "0",
+        "sponsorRemainingWei": "19743310400000000",
+        "done": 3,
+        "liveSends": 3
+      }
+    }
+  ]
+}

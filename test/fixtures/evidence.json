@@ -1,0 +1,601 @@
+{
+  "capturedAt": "2026-12-11T16:58:46.938Z",
+  "rpc": "https://atlantic.dplabs-internal.com",
+  "cases": [
+    {
+      "hash": "0x037a27fb1322e98987038b65841f3d0fb72d1e30ca9584310e393f78e8508687",
+      "expected": "SPONSORED_SUCCESS",
+      "note": "ChallengeSponsor run(1) approved (public kata evidence, Einju)",
+      "evidence": {
+        "txHash": "0x037a27fb1322e98987038b65841f3d0fb72d1e30ca9584310e393f78e8508687",
+        "found": true,
+        "tx": {
+          "type": "0x53",
+          "from": "0x6718CC1FbFd18EB87f8C0758C872Cf1C185ab9Bb",
+          "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+          "nonce": {
+            "$big": "1"
+          },
+          "gas": {
+            "$big": "53477"
+          },
+          "maxFeePerGas": {
+            "$big": "10000000000"
+          },
+          "value": {
+            "$big": "0"
+          },
+          "input": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+          "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B"
+        },
+        "receipt": {
+          "status": 1,
+          "gasUsed": {
+            "$big": "34266"
+          },
+          "effectiveGasPrice": {
+            "$big": "1000000000"
+          },
+          "blockNumber": {
+            "$big": "34312009"
+          },
+          "transactionIndex": 0
+        },
+        "block": {
+          "txCount": 1,
+          "sameSenderTxCount": 1,
+          "samePayerTxCount": 1
+        },
+        "balances": {
+          "senderDeltaWei": {
+            "$big": "0"
+          },
+          "fromBlock": {
+            "$big": "34312008"
+          },
+          "toBlock": {
+            "$big": "34312009"
+          },
+          "source": "state at block N-1 vs N"
+        },
+        "payerLogs": [
+          {
+            "kind": "QuotaReserved",
+            "approval": true,
+            "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+            "sender": "0x6718CC1FbFd18EB87f8C0758C872Cf1C185ab9Bb",
+            "nonce": {
+              "$big": "1"
+            },
+            "reservedWei": {
+              "$big": "534770000000000"
+            },
+            "remainingWei": {
+              "$big": "9465230000000000"
+            }
+          }
+        ],
+        "sponsorEmitsApprovalLog": true,
+        "quota": {
+          "beforeWei": {
+            "$big": "10000000000000000"
+          },
+          "afterWei": {
+            "$big": "9465230000000000"
+          },
+          "fromBlock": {
+            "$big": "34312008"
+          },
+          "toBlock": {
+            "$big": "34312009"
+          }
+        },
+        "registry": {
+          "beforeWei": {
+            "$big": "409997910632000000000"
+          },
+          "afterWei": {
+            "$big": "409997876366000000000"
+          },
+          "otherPayerTxs": 0
+        }
+      }
+    },
+    {
+      "hash": "0x1be2dc50de7bcc75f60346de61daa65b8c2016fabd7ef600c858dc64564a7ac6",
+      "expected": "SPONSORED_TARGET_REVERTED",
+      "note": "ChallengeSponsor run(0): approved then ZeroInput revert (public kata evidence, Einju)",
+      "evidence": {
+        "txHash": "0x1be2dc50de7bcc75f60346de61daa65b8c2016fabd7ef600c858dc64564a7ac6",
+        "found": true,
+        "tx": {
+          "type": "0x53",
+          "from": "0x747f11C6005adE4375267747Cb9b8Ce7D73a5CDF",
+          "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+          "nonce": {
+            "$big": "3"
+          },
+          "gas": {
+            "$big": "150000"
+          },
+          "maxFeePerGas": {
+            "$big": "10000000000"
+          },
+          "value": {
+            "$big": "0"
+          },
+          "input": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000000",
+          "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B"
+        },
+        "receipt": {
+          "status": 0,
+          "gasUsed": {
+            "$big": "34233"
+          },
+          "effectiveGasPrice": {
+            "$big": "1000000000"
+          },
+          "blockNumber": {
+            "$big": "34312044"
+          },
+          "transactionIndex": 0
+        },
+        "block": {
+          "txCount": 1,
+          "sameSenderTxCount": 1,
+          "samePayerTxCount": 1
+        },
+        "balances": {
+          "senderDeltaWei": {
+            "$big": "0"
+          },
+          "fromBlock": {
+            "$big": "34312043"
+          },
+          "toBlock": {
+            "$big": "34312044"
+          },
+          "source": "state at block N-1 vs N"
+        },
+        "payerLogs": [
+          {
+            "kind": "QuotaReserved",
+            "approval": true,
+            "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+            "sender": "0x747f11C6005adE4375267747Cb9b8Ce7D73a5CDF",
+            "nonce": {
+              "$big": "3"
+            },
+            "reservedWei": {
+              "$big": "1500000000000000"
+            },
+            "remainingWei": {
+              "$big": "18500000000000000"
+            }
+          }
+        ],
+        "sponsorEmitsApprovalLog": true,
+        "quota": {
+          "beforeWei": {
+            "$big": "20000000000000000"
+          },
+          "afterWei": {
+            "$big": "18500000000000000"
+          },
+          "fromBlock": {
+            "$big": "34312043"
+          },
+          "toBlock": {
+            "$big": "34312044"
+          }
+        },
+        "registry": {
+          "beforeWei": {
+            "$big": "409997876366000000000"
+          },
+          "afterWei": {
+            "$big": "409997842133000000000"
+          },
+          "otherPayerTxs": 0
+        },
+        "revertReason": "the call reverts with ZeroInput() — ReferenceApp.run(0) rejects a zero input"
+      }
+    },
+    {
+      "hash": "0x3c8c63cfa64b78d09cdbe66442f4ef358638b80eef5112817c794d263db808d4",
+      "expected": "DECLINED_SENDER_PAID",
+      "note": "ChallengeSponsor decline for an ungranted account (public kata evidence, Einju)",
+      "evidence": {
+        "txHash": "0x3c8c63cfa64b78d09cdbe66442f4ef358638b80eef5112817c794d263db808d4",
+        "found": true,
+        "tx": {
+          "type": "0x53",
+          "from": "0x4640a49346947178367cB2bcCF3B2044150005a7",
+          "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+          "nonce": {
+            "$big": "1"
+          },
+          "gas": {
+            "$big": "150000"
+          },
+          "maxFeePerGas": {
+            "$big": "10000000000"
+          },
+          "value": {
+            "$big": "0"
+          },
+          "input": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+          "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B"
+        },
+        "receipt": {
+          "status": 0,
+          "gasUsed": {
+            "$big": "29108"
+          },
+          "effectiveGasPrice": {
+            "$big": "1000000000"
+          },
+          "blockNumber": {
+            "$big": "34311968"
+          },
+          "transactionIndex": 0
+        },
+        "block": {
+          "txCount": 1,
+          "sameSenderTxCount": 1,
+          "samePayerTxCount": 1
+        },
+        "balances": {
+          "senderDeltaWei": {
+            "$big": "-29108000000000"
+          },
+          "fromBlock": {
+            "$big": "34311967"
+          },
+          "toBlock": {
+            "$big": "34311968"
+          },
+          "source": "state at block N-1 vs N"
+        },
+        "payerLogs": [],
+        "sponsorEmitsApprovalLog": true,
+        "quota": {
+          "beforeWei": {
+            "$big": "0"
+          },
+          "afterWei": {
+            "$big": "0"
+          },
+          "fromBlock": {
+            "$big": "34311967"
+          },
+          "toBlock": {
+            "$big": "34311968"
+          }
+        },
+        "registry": {
+          "beforeWei": {
+            "$big": "409997910632000000000"
+          },
+          "afterWei": {
+            "$big": "409997910632000000000"
+          },
+          "otherPayerTxs": 0
+        },
+        "revertReason": "the sponsor declined in willPay, so the target was never called"
+      }
+    },
+    {
+      "hash": "0x5551c2e10a0c4daa9368ada1c0b44f34414bf4de58affb11264588c1e2693043",
+      "expected": "SELF_PAID_SUCCESS",
+      "note": "Normal type-2 tx (public kata evidence, Einju)",
+      "evidence": {
+        "txHash": "0x5551c2e10a0c4daa9368ada1c0b44f34414bf4de58affb11264588c1e2693043",
+        "found": true,
+        "tx": {
+          "type": "0x2",
+          "from": "0x747f11C6005adE4375267747Cb9b8Ce7D73a5CDF",
+          "to": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+          "nonce": {
+            "$big": "4"
+          },
+          "gas": {
+            "$big": "120000"
+          },
+          "maxFeePerGas": {
+            "$big": "10000000000"
+          },
+          "value": {
+            "$big": "0"
+          },
+          "input": "0x1e0cf379000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000a8231000000000000000000000000747f11c6005ade4375267747cb9b8ce7d73a5cdf000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000186a0000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001c000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000020000000000000000000000000fa219f1493d5ee63cebc266327e40f0a299d431b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "payer": null
+        },
+        "receipt": {
+          "status": 1,
+          "gasUsed": {
+            "$big": "29938"
+          },
+          "effectiveGasPrice": {
+            "$big": "1000000000"
+          },
+          "blockNumber": {
+            "$big": "34312054"
+          },
+          "transactionIndex": 0
+        },
+        "block": {
+          "txCount": 1,
+          "sameSenderTxCount": 1,
+          "samePayerTxCount": 0
+        },
+        "balances": {
+          "senderDeltaWei": {
+            "$big": "-29938000000000"
+          },
+          "fromBlock": {
+            "$big": "34312053"
+          },
+          "toBlock": {
+            "$big": "34312054"
+          },
+          "source": "state at block N-1 vs N"
+        }
+      }
+    },
+    {
+      "hash": "0x5a4918b0bf017ce40f3988239530f17074b67564b0e8afc27047f587a69e8c7b",
+      "expected": "SPONSORED_SUCCESS",
+      "note": "Kehinde's warmup: FaucetSponsor approved",
+      "evidence": {
+        "txHash": "0x5a4918b0bf017ce40f3988239530f17074b67564b0e8afc27047f587a69e8c7b",
+        "found": true,
+        "tx": {
+          "type": "0x53",
+          "from": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+          "to": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+          "nonce": {
+            "$big": "1"
+          },
+          "gas": {
+            "$big": "100000"
+          },
+          "maxFeePerGas": {
+            "$big": "1200000000"
+          },
+          "value": {
+            "$big": "0"
+          },
+          "input": "0x",
+          "payer": "0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356"
+        },
+        "receipt": {
+          "status": 1,
+          "gasUsed": {
+            "$big": "58730"
+          },
+          "effectiveGasPrice": {
+            "$big": "1000000000"
+          },
+          "blockNumber": {
+            "$big": "34361960"
+          },
+          "transactionIndex": 0
+        },
+        "block": {
+          "txCount": 1,
+          "sameSenderTxCount": 1,
+          "samePayerTxCount": 1
+        },
+        "balances": {
+          "senderDeltaWei": {
+            "$big": "0"
+          },
+          "fromBlock": {
+            "$big": "34361959"
+          },
+          "toBlock": {
+            "$big": "34361960"
+          },
+          "source": "state at block N-1 vs N"
+        },
+        "payerLogs": [
+          {
+            "kind": "QuotaSponsored",
+            "approval": true,
+            "payer": "0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356",
+            "sender": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+            "txCount": {
+              "$big": "1"
+            },
+            "reservedWei": {
+              "$big": "100000000000000"
+            },
+            "remainingWei": {
+              "$big": "9900000000000000"
+            }
+          }
+        ],
+        "sponsorEmitsApprovalLog": true,
+        "registry": {
+          "beforeWei": {
+            "$big": "999969198401000000000"
+          },
+          "afterWei": {
+            "$big": "999969139671000000000"
+          },
+          "otherPayerTxs": 0
+        }
+      }
+    },
+    {
+      "hash": "0xceb85f7688e8df2a5d962f3806f30a5c5357d527d0c685f872032018b89028d2",
+      "expected": "DECLINED_SENDER_PAID",
+      "note": "Kehinde's warmup: TargetedSponsor declined, sender charged 33,124 gas",
+      "evidence": {
+        "txHash": "0xceb85f7688e8df2a5d962f3806f30a5c5357d527d0c685f872032018b89028d2",
+        "found": true,
+        "tx": {
+          "type": "0x53",
+          "from": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+          "to": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+          "nonce": {
+            "$big": "2"
+          },
+          "gas": {
+            "$big": "100000"
+          },
+          "maxFeePerGas": {
+            "$big": "1200000000"
+          },
+          "value": {
+            "$big": "0"
+          },
+          "input": "0x",
+          "payer": "0x78e4F60a08118F57b63f063bAC296cC38a4adA66"
+        },
+        "receipt": {
+          "status": 0,
+          "gasUsed": {
+            "$big": "33124"
+          },
+          "effectiveGasPrice": {
+            "$big": "1000000000"
+          },
+          "blockNumber": {
+            "$big": "34361966"
+          },
+          "transactionIndex": 0
+        },
+        "block": {
+          "txCount": 1,
+          "sameSenderTxCount": 1,
+          "samePayerTxCount": 1
+        },
+        "balances": {
+          "senderDeltaWei": {
+            "$big": "-33124000000000"
+          },
+          "fromBlock": {
+            "$big": "34361965"
+          },
+          "toBlock": {
+            "$big": "34361966"
+          },
+          "source": "state at block N-1 vs N"
+        },
+        "payerLogs": [],
+        "sponsorEmitsApprovalLog": true,
+        "registry": {
+          "beforeWei": {
+            "$big": "999999963950000000000"
+          },
+          "afterWei": {
+            "$big": "999999963950000000000"
+          },
+          "otherPayerTxs": 0
+        },
+        "revertReason": "the sponsor declined in willPay, so the target was never called"
+      }
+    },
+    {
+      "hash": "0x582ae47afd1cb2e9e178d46df7a7aae9dec0df0d3b48244ce31d66cb5e4ab081",
+      "expected": "SPONSORED_SUCCESS",
+      "note": "Kehinde's first WhoPays send: A run(1), right-sized (live, Dec 11)",
+      "evidence": {
+        "txHash": "0x582ae47afd1cb2e9e178d46df7a7aae9dec0df0d3b48244ce31d66cb5e4ab081",
+        "found": true,
+        "tx": {
+          "type": "0x53",
+          "from": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+          "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+          "nonce": {
+            "$big": "3"
+          },
+          "gas": {
+            "$big": "53477"
+          },
+          "maxFeePerGas": {
+            "$big": "1200000000"
+          },
+          "value": {
+            "$big": "0"
+          },
+          "input": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+          "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B"
+        },
+        "receipt": {
+          "status": 1,
+          "gasUsed": {
+            "$big": "34266"
+          },
+          "effectiveGasPrice": {
+            "$big": "1000000000"
+          },
+          "blockNumber": {
+            "$big": "34431804"
+          },
+          "transactionIndex": 0
+        },
+        "block": {
+          "txCount": 1,
+          "sameSenderTxCount": 1,
+          "samePayerTxCount": 1
+        },
+        "balances": {
+          "senderDeltaWei": {
+            "$big": "0"
+          },
+          "fromBlock": {
+            "$big": "34431803"
+          },
+          "toBlock": {
+            "$big": "34431804"
+          },
+          "source": "state at block N-1 vs N"
+        },
+        "payerLogs": [
+          {
+            "kind": "QuotaReserved",
+            "approval": true,
+            "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+            "sender": "0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8",
+            "nonce": {
+              "$big": "3"
+            },
+            "reservedWei": {
+              "$big": "64172400000000"
+            },
+            "remainingWei": {
+              "$big": "19935827600000000"
+            }
+          }
+        ],
+        "sponsorEmitsApprovalLog": true,
+        "quota": {
+          "beforeWei": {
+            "$big": "20000000000000000"
+          },
+          "afterWei": {
+            "$big": "19935827600000000"
+          },
+          "fromBlock": {
+            "$big": "34431803"
+          },
+          "toBlock": {
+            "$big": "34431804"
+          }
+        },
+        "registry": {
+          "beforeWei": {
+            "$big": "409995135846000000000"
+          },
+          "afterWei": {
+            "$big": "409995101580000000000"
+          },
+          "otherPayerTxs": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "whopays",
+  "version": "0.2.0",
+  "description": "Know who pays before you send. Prove who paid after. Preflight, send and proof for Pharos 0x53 sponsored transactions, built on viem.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "whopays": "./bin/whopays.mjs"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "test": "node scripts/run-tests.mjs",
+    "demo": "node demo-abc.mjs",
+    "scan": "node scripts/secret-scan.mjs",
+    "app": "node app/server.mjs",
+    "app:mock": "node app/server.mjs --mock",
+    "agent": "node agent.mjs",
+    "agent:mock": "node agent.mjs --mock"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "viem": "2.58.11"
+  }
+}

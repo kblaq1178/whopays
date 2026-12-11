@@ -1,0 +1,34 @@
+WhoPays agent · Pharos Atlantic · LIVE (max 3 sponsored sends) · 2026-12-11T18:30:59.084Z
+[GOAL ] Goal: call run(1) 5 times as 0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8. Mode: LIVE (at most 3 sponsored sends). My allowance: 0.0002 PROS.
+[THINK] Task 1/5: before I sign anything, I ask who would pay.
+[CHECK] Preflight says SPONSORED: Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.
+[DECIDE] TRIM: my gas limit 150000 is padded. The sponsor reserves gasLimit × maxFee up front, so I trim to 53477 and save 0.0001158276 PROS of budget per send. Checking again.
+[CHECK] Preflight says SPONSORED: Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.
+[DECIDE] SEND SPONSORED: the sponsor approves, reserve 0.0000641724 PROS, I pay 0. About 309 sends would be left after this one.
+[SEND ] Sent 0xdd3e172c065ff79ed2c24e58328be9849e2a7223a8c03e2a3dfc43fde3b48d7b
+        https://atlantic.pharosscan.xyz/tx/0xdd3e172c065ff79ed2c24e58328be9849e2a7223a8c03e2a3dfc43fde3b48d7b
+[PROOF] Proved: SPONSORED_SUCCESS. Who paid: sponsor. Padding: 46.6% of the reserve.
+        https://atlantic.pharosscan.xyz/tx/0xdd3e172c065ff79ed2c24e58328be9849e2a7223a8c03e2a3dfc43fde3b48d7b
+[MODEL] Budget model: I've used 0.0000641724 PROS of my 0.0002 PROS allowance; sponsor budget ≈ 0.0198716552 PROS.
+[THINK] Task 2/5: before I sign anything, I ask who would pay.
+[CHECK] Preflight says SPONSORED: Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.
+[DECIDE] SEND SPONSORED: the sponsor approves, reserve 0.0000641724 PROS, I pay 0. About 308 sends would be left after this one.
+[SEND ] Sent 0x1bbd25f3064ffff9cc75eba890d4477d2bb8b10893a52e2cb2acf0274bf4bcde
+        https://atlantic.pharosscan.xyz/tx/0x1bbd25f3064ffff9cc75eba890d4477d2bb8b10893a52e2cb2acf0274bf4bcde
+[PROOF] Proved: SPONSORED_SUCCESS. Who paid: sponsor. Padding: 46.6% of the reserve.
+        https://atlantic.pharosscan.xyz/tx/0x1bbd25f3064ffff9cc75eba890d4477d2bb8b10893a52e2cb2acf0274bf4bcde
+[MODEL] Budget model: I've used 0.0001283448 PROS of my 0.0002 PROS allowance; sponsor budget ≈ 0.0198074828 PROS.
+[THINK] Task 3/5: before I sign anything, I ask who would pay.
+[CHECK] Preflight says SPONSORED: Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.
+[DECIDE] SEND SPONSORED: the sponsor approves, reserve 0.0000641724 PROS, I pay 0. About 307 sends would be left after this one.
+[SEND ] Sent 0x5bf45729101dd97fff882cce80e951c63f4ed486891cb29299f1edb803e76a09
+        https://atlantic.pharosscan.xyz/tx/0x5bf45729101dd97fff882cce80e951c63f4ed486891cb29299f1edb803e76a09
+[PROOF] Proved: SPONSORED_SUCCESS. Who paid: sponsor. Padding: 46.6% of the reserve.
+        https://atlantic.pharosscan.xyz/tx/0x5bf45729101dd97fff882cce80e951c63f4ed486891cb29299f1edb803e76a09
+[MODEL] Budget model: I've used 0.0001925172 PROS of my 0.0002 PROS allowance; sponsor budget ≈ 0.0197433104 PROS.
+[THINK] Task 4/5: before I sign anything, I ask who would pay.
+[CHECK] Preflight says SPONSORED: Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.
+[STOP ] STOP: this send would take my spending to 0.0002566896 PROS, above my allowance of 0.0002 PROS.
+[DONE ] Finished 3/5 tasks. Sponsor budget used: 0.0001925172 PROS. You paid: 0 PROS.
+
+Log saved to whopays-agent-log.txt. It contains no keys.

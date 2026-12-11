@@ -1,0 +1,74 @@
+{
+  "startedAt": "2026-12-11T17:09:47.352Z",
+  "steps": [
+    {
+      "step": "A · run(0) preflight (the call would revert)",
+      "verdict": "WILL_FAIL",
+      "whoPays": "sponsor (for nothing)",
+      "headline": "Don't send: the sponsor would approve, your call would then revert, and 0.00018 PROS of sponsor budget (gas limit 150000 × 1.2 gwei) would be burned for a failed transaction.",
+      "reserveWei": "180000000000000",
+      "remainingWei": null,
+      "warnings": [],
+      "advice": []
+    },
+    {
+      "step": "A · run(1) sponsored send",
+      "status": "SENT",
+      "path": "sponsored",
+      "txHash": "0x582ae47afd1cb2e9e178d46df7a7aae9dec0df0d3b48244ce31d66cb5e4ab081",
+      "verdict": "SPONSORED",
+      "outcome": "SPONSORED_SUCCESS",
+      "whoPaid": "sponsor",
+      "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x582ae47afd1cb2e9e178d46df7a7aae9dec0df0d3b48244ce31d66cb5e4ab081"
+    },
+    {
+      "step": "B · run(1) right-sized",
+      "verdict": "SPONSORED",
+      "whoPays": "sponsor",
+      "headline": "Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.",
+      "reserveWei": "64172400000000",
+      "remainingWei": "10000000000000000",
+      "warnings": [],
+      "advice": []
+    },
+    {
+      "step": "B · run(1) with a padded gas limit (300,000 gas at 20 gwei, like many tools default to)",
+      "verdict": "SPONSORED",
+      "whoPays": "sponsor",
+      "headline": "Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.",
+      "reserveWei": "6000000000000000",
+      "remainingWei": "10000000000000000",
+      "warnings": [
+        "BIG_BITE",
+        "LOW_BUDGET"
+      ],
+      "advice": [
+        "TRIM_GAS_LIMIT",
+        "LOWER_MAX_FEE"
+      ]
+    },
+    {
+      "step": "C · run(1) preflight",
+      "verdict": "DECLINED",
+      "whoPays": "you (if sent anyway)",
+      "headline": "Declined: the sponsor won't pay. If you sent it anyway it would still land as a failed transaction and charge you up to 0.0000705924 PROS. Paying it yourself instead costs about 0.000029022 PROS.",
+      "reserveWei": "70592400000000",
+      "remainingWei": "0",
+      "warnings": [],
+      "advice": []
+    },
+    {
+      "step": "prove warmup 0x5a4918b0",
+      "outcome": "SPONSORED_SUCCESS",
+      "whoPaid": "sponsor",
+      "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0x5a4918b0bf017ce40f3988239530f17074b67564b0e8afc27047f587a69e8c7b"
+    },
+    {
+      "step": "prove warmup 0xceb85f76",
+      "outcome": "DECLINED_SENDER_PAID",
+      "whoPaid": "sender",
+      "explorerUrl": "https://atlantic.pharosscan.xyz/tx/0xceb85f7688e8df2a5d962f3806f30a5c5357d527d0c685f872032018b89028d2"
+    }
+  ],
+  "finishedAt": "2026-12-11T17:10:49.573Z"
+}

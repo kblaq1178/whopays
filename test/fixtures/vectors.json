@@ -1,0 +1,534 @@
+{
+  "source": "pharos-sponsored-tx-challenge-starter-kit lib/sponsored_tx.js",
+  "count": 25,
+  "vectors": [
+    {
+      "note": "variant 1",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "7",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "20000000000",
+        "gasLimit": "30013",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0xee9ee0d52da281356e9551be1aabbbbbb328232e3a12d0b14ca5789a7dacc727",
+      "raw": "0x53f8a4830a823107808504a817c80082753d948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e90000000000000000000000000000000000000000000000000000000000000001c094fa219f1493d5ee63cebc266327e40f0a299d431b8001a07fdb5abfe3b1eec770f12703e6969a86c98c5a5753aa9abea1df75b1ae9b2345a059c542983974bfbdfbcbbec3af3e8d686be347979e78b9b983f2e52d5ec670ca",
+      "hash": "0xfe225f85ea09e95230723072a477c4b4cb76ff60c65658260791b4b892b0ab4b",
+      "sender": "0x287A06d919B48964eB4d029208b0E429572e6Cc1"
+    },
+    {
+      "note": "variant 2",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "14",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30026",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "1",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000002",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0xf2b0d2a0ff106855da25ae21f90526139b0da7277e71992b3e5897ee81d17ced",
+      "raw": "0x53f8a3830a82310e808447868c0082754a948c8bd92385a2945b1c9dc3e6e33b4b24e09c098301a4a444f5e90000000000000000000000000000000000000000000000000000000000000002c094fa219f1493d5ee63cebc266327e40f0a299d431b8080a0ab7ff60696fc55fa22d23e201a7610b210e780fcdfdf49f4b7ab5137f286d733a015d3c7a2e4858ab409d5e2a81a011cd968830aa203a955de3e20a578016757e5",
+      "hash": "0x6da9a0531269eab2405bd6c983a062a7681af22226ca572c249f68a08dab7e02",
+      "sender": "0x36C006B656Ff66636Caaf4143d4FA83c85661c70"
+    },
+    {
+      "note": "r has a leading zero byte (must be stripped)",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "21",
+        "maxPriorityFeePerGas": "1",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30039",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000003",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0xbeef"
+      },
+      "digest": "0x6edbc900689d12046b684093fedc8547bae169deecaf7eb4875b7a47f89fc876",
+      "raw": "0x53f8a4830a823115018447868c00827557948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e90000000000000000000000000000000000000000000000000000000000000003c094fa219f1493d5ee63cebc266327e40f0a299d431b82beef809fbfd3e2dd86152554bd133742b40ed9aecd5bf16de6b7fb026e6bc692e58047a03605c9fc2eab7493c4295ba305d07bf391ee7d8217d80e30a6093238addbecea",
+      "hash": "0x6098b73e5e8d628a8cbb0de26d7a2fd686515a2a8c0d8ce277f0c59e9571fef7",
+      "sender": "0x10936226a73497537B8593C0D1A10612278Dbc69"
+    },
+    {
+      "note": "variant 4",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "28",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30052",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000000",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0x4f839b5d4a528a0f8ac576a7a1b41bbe6d56bbef53f309a6bf30eeb4f0939ee3",
+      "raw": "0x53f8a3830a82311c808447868c00827564948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e90000000000000000000000000000000000000000000000000000000000000000c094fa219f1493d5ee63cebc266327e40f0a299d431b8001a0c2bb59a82e0bd90266ea6c17bfb996a5029ee55314335ecd5f35040ef87e1db8a0346313ab7a849291983f22a6d0034086f742f3140d3236cf01766b7f426a4b0d",
+      "hash": "0xb94ba4a63ac9c3678c1fad1f957239a657c8bce8ad1fc13db01afe638815f214",
+      "sender": "0x45dB689aA554d5F38193127F0f19097C84622b99"
+    },
+    {
+      "note": "variant 5",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "0",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30065",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000005",
+        "accessList": [
+          {
+            "address": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+            "storageKeys": [
+              "0x01"
+            ]
+          }
+        ],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0x71d7123e9ba120bc469863751d0837d14e5713e76d4cdd3f706d009dec5391b3",
+      "raw": "0x53f8dc830a823180808447868c00827571948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e90000000000000000000000000000000000000000000000000000000000000005f838f794fa219f1493d5ee63cebc266327e40f0a299d431be1a0000000000000000000000000000000000000000000000000000000000000000194fa219f1493d5ee63cebc266327e40f0a299d431b8001a01cdac48dc02e7ecbb96b1a0f34bea473e19a43146e90fa981b84c88cee539459a06d325e2f9044206d9463a4fe89c50357375ba78cf6a09fb0c1ceadfd24789ff8",
+      "hash": "0x454d58520ff589806eaadfd835ae3920fdbcef84291e244585afb1a789a87058",
+      "sender": "0x1724d51202501F87B131278388f6fd89f5583B83"
+    },
+    {
+      "note": "variant 0",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "42",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30078",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000006",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0xc83a88ea64990a221d2b44517078186bfe7e3bc85477a3ab1b5ff2c41d4dbea4",
+      "raw": "0x53f8a3830a82312a808447868c0082757e948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e90000000000000000000000000000000000000000000000000000000000000006c094fa219f1493d5ee63cebc266327e40f0a299d431b8001a04a0e2c2e086cf9690fd71b4f85fb7d4d1013a6717a6226483e1738f47c0938daa022bc2d5250e8c3e031cd95012a8e0a1ae03bc2357cf9bbc1c2ffa64bc27b1309",
+      "hash": "0x48b7f4decea6ab517421d821ae16ce30937268ce3325369cc94cc1080e0a2a78",
+      "sender": "0x5e71E89b70A0BaBb57Bbc04Fe966458B3A82F563"
+    },
+    {
+      "note": "variant 1",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "49",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "20000000000",
+        "gasLimit": "30091",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000007",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0x14c5fd2bcdeeaa6a82499044b12d4d342dccbf4663fb05846b04e4db2f2ea4af",
+      "raw": "0x53f8a4830a823131808504a817c80082758b948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e90000000000000000000000000000000000000000000000000000000000000007c094fa219f1493d5ee63cebc266327e40f0a299d431b8001a0c40eb86609b22cf45f67308ab554f82d3d8b4225597eff3dbd8d7bb56b6883b7a055a7e7be3d97489b696f2980972c5e1ac059aab9a70319d0df2608934a60df70",
+      "hash": "0xfe6f97f6710a02c2b61f18a6e77a36c431b7d093f4151a14a7b6c97bbfef2038",
+      "sender": "0x4308a2f4eE90138b0f5475e6838A34A594F8159b"
+    },
+    {
+      "note": "variant 2",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "56",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30104",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "1",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000008",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0x7aaad9949897fa841ed0b50cbb666a82a8ec4e139cac3e19f9aa283f54f6649e",
+      "raw": "0x53f8a3830a823138808447868c00827598948c8bd92385a2945b1c9dc3e6e33b4b24e09c098301a4a444f5e90000000000000000000000000000000000000000000000000000000000000008c094fa219f1493d5ee63cebc266327e40f0a299d431b8001a06b2adc86f3b08fcca8792111b90f2e04f673eb55579b94330c7febb9489cf863a07eadd588f5b0d9e5d7a7e67fc02126943424d38b466a92b33ba63767e149a81b",
+      "hash": "0x82cd26750eef8f399efd575bc7b204000ccce9a93f3544b7cbe0a4e26402473d",
+      "sender": "0x57bb8558011b237C24fCb28Ea422f26571c4c0E7"
+    },
+    {
+      "note": "variant 3",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "63",
+        "maxPriorityFeePerGas": "1",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30117",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000009",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0xbeef"
+      },
+      "digest": "0x5c5beff3c53c5e9776c3a62577c6923bb7edbf660a3b267b880dcfce3dd71b20",
+      "raw": "0x53f8a5830a82313f018447868c008275a5948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e90000000000000000000000000000000000000000000000000000000000000009c094fa219f1493d5ee63cebc266327e40f0a299d431b82beef01a0dc69c2e1d3151826c0f1e6c8e0ec746fab2dfa2d47827f9e7386d85f4fedd991a03cc3aad717149c2d1c8b8ae2bec242e2cc2a56c219734441cd40bb99d2eb726d",
+      "hash": "0xff58bc7b7e610fa3a9741194f53811d917d1f066da456087dc328eefc9a8d03b",
+      "sender": "0xc130B99347eb0cC29FAdC55aADe7246799a4b47D"
+    },
+    {
+      "note": "variant 4",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "0",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30130",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000000",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0xc6850bab7ef03e957335acf95bd131bc2d13189c11fceb538b693743320b3e6f",
+      "raw": "0x53f8a3830a823180808447868c008275b2948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e90000000000000000000000000000000000000000000000000000000000000000c094fa219f1493d5ee63cebc266327e40f0a299d431b8001a0164b33c6e6ce872a23a7389663c5c3d9b505c6ca76e780cf2f8a05569d77126ca031afec438f2d62d6ca66be2f250d12c36f2236c8c24b9257ce2427cc7e709981",
+      "hash": "0xf5fe59f84bcc44dee91507391fe72aea5d315d43f6281bdc32fbc2bee01db50a",
+      "sender": "0x451bCAc76B4e26A5F1d3aD052866928d4427d190"
+    },
+    {
+      "note": "variant 5",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "77",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30143",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e9000000000000000000000000000000000000000000000000000000000000000b",
+        "accessList": [
+          {
+            "address": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+            "storageKeys": [
+              "0x01"
+            ]
+          }
+        ],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0x2bff61f6a41d27b07a1c69f954576524b9a28e4183a9ecbc9ed1fb79411aac8b",
+      "raw": "0x53f8dc830a82314d808447868c008275bf948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e9000000000000000000000000000000000000000000000000000000000000000bf838f794fa219f1493d5ee63cebc266327e40f0a299d431be1a0000000000000000000000000000000000000000000000000000000000000000194fa219f1493d5ee63cebc266327e40f0a299d431b8080a06da6e2da15a9911500468131f6bd4c8e97a74d8df02bea0139f3943277ae1771a06912b45ba7a404b8c3100aeced032de55c1d9eec899a3f8f51b370a9b0bcce23",
+      "hash": "0x8b8b9fb38cb342550b12048a74b37700fbd3bcba57565978d1564479e4ef16a2",
+      "sender": "0xfCe2C52478e3307739bc5C80f89602b84b44aeD9"
+    },
+    {
+      "note": "variant 0",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "84",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30156",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e9000000000000000000000000000000000000000000000000000000000000000c",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0xb64f964b00f86cd06e3261beeef3c3cbd523d936936237db33d32fd3e42b8fdc",
+      "raw": "0x53f8a3830a823154808447868c008275cc948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e9000000000000000000000000000000000000000000000000000000000000000cc094fa219f1493d5ee63cebc266327e40f0a299d431b8080a001e50b864a49f0059ebdd0692b07e118fed10ef1d77f56d4c37b6d5d7a08549ba058166e096bd8c2f7a66874e00bae045033fd91d2a43b9e90581765837b8e8a3e",
+      "hash": "0x3e9ab378b3f41cf598018f748e377ab196ab52f32e7889c59eedfe169126826e",
+      "sender": "0xa62dF5F0beDA61FCd3Baf4af43643458371CaCae"
+    },
+    {
+      "note": "variant 1",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "91",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "20000000000",
+        "gasLimit": "30169",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e9000000000000000000000000000000000000000000000000000000000000000d",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0x2e3c7d40369559d0789d409814075a4d0ebcb26f1f2a73b3e8bc05cb77bdecfc",
+      "raw": "0x53f8a4830a82315b808504a817c8008275d9948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e9000000000000000000000000000000000000000000000000000000000000000dc094fa219f1493d5ee63cebc266327e40f0a299d431b8080a01d023f2681d18d45dcb5fc24bdf1a532ede1ac5718811ae721e67ae8b4115985a06288e934edb382cea1b9ecf3a7b514a3d3ecd9e4368e407e0f2f607330320dc4",
+      "hash": "0xafb2e7334b5fee603d22756c28d4e4d96e4e2589492ed1a9556811b0e126454b",
+      "sender": "0xBfc960e4A30f2Ce4aac80bb8808f566aD8CD2b67"
+    },
+    {
+      "note": "variant 2",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "98",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30182",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "1",
+        "data": "0xa444f5e9000000000000000000000000000000000000000000000000000000000000000e",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0x48965aad46fd17d8542cbdbd6995db24d49d45f0557edb5e9638b08296ef3075",
+      "raw": "0x53f8a3830a823162808447868c008275e6948c8bd92385a2945b1c9dc3e6e33b4b24e09c098301a4a444f5e9000000000000000000000000000000000000000000000000000000000000000ec094fa219f1493d5ee63cebc266327e40f0a299d431b8080a0211fc20c76cfcd62611af75d41c0908f31286b94ae2aabf2e28478d6407d9f62a01a4d2920936c440655a23d94c51732b37cec59351f10579a904669768bfe0874",
+      "hash": "0xbeb62d9807693429db9e13ed8b32474b002712ab27dfa31bd053f847611ad46e",
+      "sender": "0x496aE4757538fcc6691fD18Df30e275eeD871dA2"
+    },
+    {
+      "note": "variant 3",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "0",
+        "maxPriorityFeePerGas": "1",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30195",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e9000000000000000000000000000000000000000000000000000000000000000f",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0xbeef"
+      },
+      "digest": "0x57e546700a16ecb7d64d1ad5bad7ab29367168d52ac5ecf9739a9cdd70beee89",
+      "raw": "0x53f8a5830a823180018447868c008275f3948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e9000000000000000000000000000000000000000000000000000000000000000fc094fa219f1493d5ee63cebc266327e40f0a299d431b82beef01a0b039813ba69f2bb2ca62ef316493b2957400442623a7b2e35eb6bd6d602cb70da0549c729702cce37417424f08f0ee30159f559c89a58893282378845b4c4bc37a",
+      "hash": "0xd154577cf7648e1a8172ce9aa08cbbadd5fc6614041188f07e73e1f2f2a77d38",
+      "sender": "0x11E34CAAdD5ff36a65E50A6058f794708b02E23C"
+    },
+    {
+      "note": "variant 4",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "112",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30208",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000000",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0x06e32ddefb7b4ba408600eb2764ba18a9b5b678d99b8308d2cf6eb258ed20f0d",
+      "raw": "0x53f8a3830a823170808447868c00827600948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e90000000000000000000000000000000000000000000000000000000000000000c094fa219f1493d5ee63cebc266327e40f0a299d431b8080a00316b01c7f3fbb811080d540f861b0e6047773e7fe51a9b8a4f79d22cd2fef67a01f17bab70dd27280c78598e804eae0570c9c0a0e2c62b1b3e23770bb90c79701",
+      "hash": "0xb5ad7a03e21d643dbe1c8b6b5959408ae44ec8bd78801beb7c6b8820bf299ea4",
+      "sender": "0xA30Df33F5F5387659d6E15879E710727A0C4785F"
+    },
+    {
+      "note": "variant 5",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "119",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30221",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000011",
+        "accessList": [
+          {
+            "address": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+            "storageKeys": [
+              "0x01"
+            ]
+          }
+        ],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0xce35594686fcb678a53aaa8e551a95de3f4279ddc2d19a6ccbfc353c3ebcba8f",
+      "raw": "0x53f8dc830a823177808447868c0082760d948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e90000000000000000000000000000000000000000000000000000000000000011f838f794fa219f1493d5ee63cebc266327e40f0a299d431be1a0000000000000000000000000000000000000000000000000000000000000000194fa219f1493d5ee63cebc266327e40f0a299d431b8001a09939e335991c01df7dcaf5fb1e909832d054b97ec5a3f1f8661bb729e58d3d19a03d972086304d03f47e08aecd8caf0d0e34a6c73511cfbbb884379b2924a60f7d",
+      "hash": "0x2f0deec6c2147bb0c5d040f1af0d07cc58aa61ee36e235d26792265e252a0048",
+      "sender": "0x4bBdB52032930e6F3AcE5cCDbF45147D29b6e4a4"
+    },
+    {
+      "note": "variant 0",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "126",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30234",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000012",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0x5a664ea55a5616d21b40d37557d9bff338f50ad95c78b8e1b3bce88ce6ac51d1",
+      "raw": "0x53f8a3830a82317e808447868c0082761a948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e90000000000000000000000000000000000000000000000000000000000000012c094fa219f1493d5ee63cebc266327e40f0a299d431b8001a073dadd129fd3ec1f8099fc7e838eb5a467648ad22f2c1b89885a59a1cf3e52d5a009aa730543375e3f7df0736bf2c5df45f2bc10e1c2b5122b9bea81be1bdac97f",
+      "hash": "0x7f862c82057561aa092e2fb4e8fcccce23e4a96e355d3b9e179b3c59238c1fa8",
+      "sender": "0x6Fe5E0dfF2B84232Cf756D8a5D41a79cDaa830F6"
+    },
+    {
+      "note": "variant 1",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "133",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "20000000000",
+        "gasLimit": "30247",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000013",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0x69266da85785394701c2296c8b50891a8fd21250b169ed230d9b7fa869628b36",
+      "raw": "0x53f8a5830a82318185808504a817c800827627948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e90000000000000000000000000000000000000000000000000000000000000013c094fa219f1493d5ee63cebc266327e40f0a299d431b8001a0661ca36a2a149322c548551257db6723c6247bfdeefcbd893c5e96f7f6849f5ea0172a26849b799af10e62274d9518c9079036ec78c65bafa7e0bd6d43c49b3197",
+      "hash": "0x936bc943d0bc4cf139af77c112a73bb4bcb5791cc118593c2980c692fdcd3d50",
+      "sender": "0x241C91903E69c3322D3c8989e1f9c666a37E2c39"
+    },
+    {
+      "note": "variant 2",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "0",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30260",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "1",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000014",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0x512c0e9a218be4fb150091fd30aa3cf89bbd92d62148143f4b12707639586ac1",
+      "raw": "0x53f8a3830a823180808447868c00827634948c8bd92385a2945b1c9dc3e6e33b4b24e09c098301a4a444f5e90000000000000000000000000000000000000000000000000000000000000014c094fa219f1493d5ee63cebc266327e40f0a299d431b8001a057dea13efbded7da716109508c72d817b9ebbcecf198c57c4b1d801272e23707a05e13f5b1f21e585107225939e57dcc39cafca38c082353fbf359c03abef7afcf",
+      "hash": "0x26b8a20831c4106596890f95901cb18b222fffc4e7985fb941c7e885cd999b1f",
+      "sender": "0xcC47C0115E95d0437e1ad31a9FEA82d72d7b6B22"
+    },
+    {
+      "note": "variant 3",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "147",
+        "maxPriorityFeePerGas": "1",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30273",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000015",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0xbeef"
+      },
+      "digest": "0x3165a8731518c6c32040eccf8b5d93d1a39ddb348859e5f14bf7dabf82c09099",
+      "raw": "0x53f8a6830a82318193018447868c00827641948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e90000000000000000000000000000000000000000000000000000000000000015c094fa219f1493d5ee63cebc266327e40f0a299d431b82beef80a0d601a653ae9f0239b094c61fb74a16f759e16b219777fa5f0441416f877d9fd9a02b63e2b929e07b633cc363843b1f84e7e907d0ca034d4ca0290e82b0ec6b6514",
+      "hash": "0xe4eaec974d743f37bf58c1a961b3523a785ca8841bb98f6ff279ff88f6d5999e",
+      "sender": "0xaa7ab5d16eED61A977B50242658c5A553D347d9B"
+    },
+    {
+      "note": "variant 4",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "154",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30286",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000000",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0xd6d679d251bf89445ef22107a07e73c73bfcb0f3254a1c046ba77acb4646de2a",
+      "raw": "0x53f8a4830a8231819a808447868c0082764e948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e90000000000000000000000000000000000000000000000000000000000000000c094fa219f1493d5ee63cebc266327e40f0a299d431b8001a09de8619f0d9bc32d4f9f9c1259eb22406e8e2750d662ab57741ad7610af523aca0703db2dce76796f6ad12336403103ad871d740ee1d385f1b9da2e884fef74917",
+      "hash": "0xa4577607895c89a2059d66ce7f2b61e5fabd0cb42fd6f25f735a043b348ddd6a",
+      "sender": "0xdECb9D49D9ed0d9e0062C1c127946C4867D31215"
+    },
+    {
+      "note": "variant 5",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "161",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30299",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000017",
+        "accessList": [
+          {
+            "address": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+            "storageKeys": [
+              "0x01"
+            ]
+          }
+        ],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0x3093bf3fc879e62a3eecb21a9c46e4a6cba99714429ddabced56821a2a2ec8cd",
+      "raw": "0x53f8dd830a823181a1808447868c0082765b948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e90000000000000000000000000000000000000000000000000000000000000017f838f794fa219f1493d5ee63cebc266327e40f0a299d431be1a0000000000000000000000000000000000000000000000000000000000000000194fa219f1493d5ee63cebc266327e40f0a299d431b8001a06fc28bb61981b7f2290043eaba09de7374267e54f976db88db02a2ce9d1cfe6fa07dddb4bbaad53979bd355fa3b07bcea0bcf457b85a902e23b200a1fe450d8645",
+      "hash": "0xc2f84dab96d05b4ee2dbf69aa4a8e11289feb4baa61be9f6fb2bf3be740559a1",
+      "sender": "0x2174Bd36658b7ca2F2296Eda4d05Bce77c13158b"
+    },
+    {
+      "note": "variant 0",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "168",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30312",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "0",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000018",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0xac54683bea4cc6ee95f2e603f03eef0ec6e7057a214416ae9587ddb9231a21ed",
+      "raw": "0x53f8a4830a823181a8808447868c00827668948c8bd92385a2945b1c9dc3e6e33b4b24e09c098380a4a444f5e90000000000000000000000000000000000000000000000000000000000000018c094fa219f1493d5ee63cebc266327e40f0a299d431b8080a0f5415164d7a822608a7cda04447a22e5b243d615615f064649b5bd82f8cd0fb9a05d3314e3e7d1cd52d75d4989981fd4731ac039292a448ba9a151fcd9802cd9f6",
+      "hash": "0xd876a669d03a251f13af816d28dc5c19173df126de404c44a026a845126ecc8f",
+      "sender": "0x292C2e981514109147B3bD5138506a9F369d2b42"
+    },
+    {
+      "note": "s has a leading zero byte (must be stripped)",
+      "fields": {
+        "chainId": "688689",
+        "nonce": "224",
+        "maxPriorityFeePerGas": "0",
+        "maxFeePerGas": "1200000000",
+        "gasLimit": "30416",
+        "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+        "value": "1",
+        "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000020",
+        "accessList": [],
+        "payer": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+        "payerData": "0x"
+      },
+      "digest": "0x43653c1fea0175a2cff4de4ffd9beece464f85da68773f9e77dbea5966724583",
+      "raw": "0x53f8a3830a823181e0808447868c008276d0948c8bd92385a2945b1c9dc3e6e33b4b24e09c098301a4a444f5e90000000000000000000000000000000000000000000000000000000000000020c094fa219f1493d5ee63cebc266327e40f0a299d431b8001a0444680987c151406df4d1ca449eff8083006c1ba95165c9edaee4efff6aa00ce9f86c02bfb2f26b92d4f681c4c9731da8a8ccd9d48d904e69b9cd788c21b7034",
+      "hash": "0xe101b4e72bb3f33cad3e162f3afee3e67d1f47d8b846ec90b01f952dfb2ba171",
+      "sender": "0x6B18135125e55aaE2d0249fdEb7aCdaAbfcFe8D6"
+    }
+  ]
+}

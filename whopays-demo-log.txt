@@ -1,0 +1,121 @@
+WhoPays demo — Know who pays before you send. Prove who paid after.
+Network: Pharos Atlantic (688689) via public RPC · 2026-12-11T17:09:47.435Z
+Sponsor: ChallengeSponsor 0xfa219F1493D5ee63cEbC266327E40F0A299D431B · Target: ReferenceApp 0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983
+Account A: 0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8
+Account B: 0xd0887Ed0876c1e9f9f6561E723baEEfeb76b2265
+Account C: 0x61A7050b50E84D25f26d70aBB13a7F1875013Ad2
+Mode: send A
+
+======================================================================
+A — sponsored success, and a failing call caught BEFORE it burns budget
+======================================================================
+
+[A · run(0) preflight (the call would revert)]
+VERDICT: WILL_FAIL  (who pays: sponsor (for nothing))
+Don't send: the sponsor would approve, your call would then revert, and 0.00018 PROS of sponsor budget (gas limit 150000 × 1.2 gwei) would be burned for a failed transaction.
+Sender 0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8 · payer 0xfa219F1493D5ee63cEbC266327E40F0A299D431B · checked at block 34431794
+Gas limit 150000 (needs ~150000; no estimate possible (the call reverts or estimation failed), kit fallback) · max fee 1.2 gwei (base fee 1 gwei) · upfront reserve 0.00018 PROS
+  • Sponsor policy says: the sponsor approves this exact transaction.
+  • Simulating your call: the call reverts with ZeroInput() — ReferenceApp.run(0) rejects a zero input.
+  … preflight: SPONSORED — Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.
+  … sending 0x53 sponsored tx 0x582ae47afd1cb2e9e178d46df7a7aae9dec0df0d3b48244ce31d66cb5e4ab081
+  … proved: SPONSORED_SUCCESS — who paid: sponsor
+
+[A · run(1) sponsored send] send status: SENT via sponsored
+tx: https://atlantic.pharosscan.xyz/tx/0x582ae47afd1cb2e9e178d46df7a7aae9dec0df0d3b48244ce31d66cb5e4ab081
+
+WHO PAID: SPONSOR  [SPONSORED_SUCCESS, proven]
+Sponsor paid. Your call succeeded and you paid nothing for gas.
+Tx: https://atlantic.pharosscan.xyz/tx/0x582ae47afd1cb2e9e178d46df7a7aae9dec0df0d3b48244ce31d66cb5e4ab081
+Block 34431804 · type 0x53 · success (0x1) · sender 0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8 · declared payer 0xfa219F1493D5ee63cEbC266327E40F0A299D431B
+Gas: 34266 used of 53477 limit × 1 gwei = fee 0.000034266 PROS
+Sponsor budget charged: 0.0000641724 PROS (reserved up front as gasLimit × maxFee). Actual gas cost: 0.000034266 PROS. Padding waste: 0.0000299064 PROS (46.6%).
+Evidence:
+  - [primary] Sender balance change: 0 PROS left the sender between block 34431803 and 34431804 (state at block N-1 vs N) → sender paid no gas
+  - [supporting] Sponsor approval log: QuotaReserved from 0xfa21…431B reserving 0.0000641724 PROS → sponsor approved (willPay returned true)
+  - [supporting] Sponsor budget before vs after: 0.02 PROS → 0.0199358276 PROS (block 34431803 → 34431804) → 0.0000641724 PROS of budget was used
+  - [context] Sponsor registry balance (context only): 0.000034266 PROS left 0xfa21…431B's locked balance in block 34431804 → shared pool: not used as proof (kit rule 3)
+Note: receipt.payer is only the DECLARED payer. Who actually paid comes from the evidence lines above.
+
+======================================================================
+B — how much budget is left, and what a padded gas limit would waste
+======================================================================
+
+[B · run(1) right-sized]
+VERDICT: SPONSORED  (who pays: sponsor)
+Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.
+Sender 0xd0887Ed0876c1e9f9f6561E723baEEfeb76b2265 · payer 0xfa219F1493D5ee63cEbC266327E40F0A299D431B · checked at block 34431819
+Gas limit 53477 (needs ~53477; sponsored eth_estimateGas +20%) · max fee 1.2 gwei (base fee 1 gwei) · upfront reserve 0.0000641724 PROS
+Sponsor budget left: 0.01 PROS → 0.0099358276 PROS after this send
+Self-pay quote (normal tx): about 0.000029022 PROS, at most 0.0000417924 PROS
+  • Sponsor policy says: the sponsor approves this exact transaction.
+  • Budget left: 0.01 PROS. This send reserves 0.0000641724 PROS, leaving 0.0099358276 PROS (enough for about 155 more sends of this size).
+
+[B · run(1) with a padded gas limit (300,000 gas at 20 gwei, like many tools default to)]
+VERDICT: SPONSORED  (who pays: sponsor)
+Sponsored: the sponsor pays (about 0.000044564 PROS of gas). You pay 0.
+Sender 0xd0887Ed0876c1e9f9f6561E723baEEfeb76b2265 · payer 0xfa219F1493D5ee63cEbC266327E40F0A299D431B · checked at block 34431828
+Gas limit 300000 (needs ~53477; sponsored eth_estimateGas +20%) · max fee 20 gwei (base fee 1 gwei) · upfront reserve 0.006 PROS
+Sponsor budget left: 0.01 PROS → 0.004 PROS after this send
+Self-pay quote (normal tx): about 0.000029022 PROS, at most 0.00069654 PROS
+  • Sponsor policy says: the sponsor approves this exact transaction.
+  • Budget left: 0.01 PROS. This send reserves 0.006 PROS, leaving 0.004 PROS (enough for about 1 more send of this size).
+  ⚠ This one transaction reserves 60% of your remaining sponsor budget.
+  ⚠ Budget is running low: only about 1 send of this size left. Plan a self-pay fallback.
+  → Your gas limit (300000) is 460.98% above what this call needs (53477, sponsored eth_estimateGas +20%). The sponsor reserves gasLimit × maxFee up front and never refunds the unused part of that reservation from your quota, so trimming saves 0.00493046 PROS of budget on every send.
+  → Your maxFeePerGas (20 gwei) is far above the block base fee (1 gwei). You'd still only be charged the base fee, but the sponsor reserves the cap, so lowering it to 1.2 gwei saves 0.00564 PROS of budget per send. (Atlantic's eth_gasPrice says 10 gwei, which is why many tools over-reserve.)
+
+======================================================================
+C — the sponsor will say no, and WhoPays says so before you pay for it
+======================================================================
+
+[C · run(1) preflight]
+VERDICT: DECLINED  (who pays: you (if sent anyway))
+Declined: the sponsor won't pay. If you sent it anyway it would still land as a failed transaction and charge you up to 0.0000705924 PROS. Paying it yourself instead costs about 0.000029022 PROS.
+Sender 0x61A7050b50E84D25f26d70aBB13a7F1875013Ad2 · payer 0xfa219F1493D5ee63cEbC266327E40F0A299D431B · checked at block 34431838
+Gas limit 58827 (needs ~58827; plain eth_estimateGas + 20k sponsor overhead, +20% (approximate)) · max fee 1.2 gwei (base fee 1 gwei) · upfront reserve 0.0000705924 PROS
+Sponsor budget left: 0 PROS
+Self-pay quote (normal tx): about 0.000029022 PROS, at most 0.0000417924 PROS
+  • Sponsor policy says: your sponsor budget is too small for this transaction’s upfront reservation.
+  • This account was never granted a budget by this sponsor.
+
+======================================================================
+Your warmup transactions, proven after the fact (read-only)
+======================================================================
+
+WHO PAID: SPONSOR  [SPONSORED_SUCCESS, proven]
+Sponsor paid. Your call succeeded and you paid nothing for gas.
+Tx: https://atlantic.pharosscan.xyz/tx/0x5a4918b0bf017ce40f3988239530f17074b67564b0e8afc27047f587a69e8c7b
+Block 34361960 · type 0x53 · success (0x1) · sender 0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8 · declared payer 0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356
+Gas: 58730 used of 100000 limit × 1 gwei = fee 0.00005873 PROS
+Sponsor budget charged: 0.0001 PROS (reserved up front as gasLimit × maxFee). Actual gas cost: 0.00005873 PROS. Padding waste: 0.00004127 PROS (41.27%).
+Evidence:
+  - [primary] Sender balance change: 0 PROS left the sender between block 34361959 and 34361960 (state at block N-1 vs N) → sender paid no gas
+  - [supporting] Sponsor approval log: QuotaSponsored from 0x0873…1356 reserving 0.0001 PROS → sponsor approved (willPay returned true)
+  - [context] Sponsor registry balance (context only): 0.00005873 PROS left 0x0873…1356's locked balance in block 34361960 → shared pool: not used as proof (kit rule 3)
+Note: receipt.payer is only the DECLARED payer. Who actually paid comes from the evidence lines above.
+
+WHO PAID: SENDER  [DECLINED_SENDER_PAID, proven]
+You paid: the sponsor declined at execution, the transaction still landed as a failure, and you were charged the gas.
+Tx: https://atlantic.pharosscan.xyz/tx/0xceb85f7688e8df2a5d962f3806f30a5c5357d527d0c685f872032018b89028d2
+Block 34361966 · type 0x53 · failed (0x0) · sender 0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8 · declared payer 0x78e4F60a08118F57b63f063bAC296cC38a4adA66
+Gas: 33124 used of 100000 limit × 1 gwei = fee 0.000033124 PROS
+Why it reverted: the sponsor declined in willPay, so the target was never called
+Evidence:
+  - [primary] Sender balance change: 0.000033124 PROS left the sender between block 34361965 and 34361966 (state at block N-1 vs N) → sender paid exactly gasUsed × effectiveGasPrice
+  - [supporting] Sponsor approval log: no approval log from 0x78e4…dA66 → sponsor did not approve (its approval event is missing)
+  - [context] Sponsor registry balance (context only): 0 PROS left 0x78e4…dA66's locked balance in block 34361966 → shared pool: not used as proof (kit rule 3)
+Note: receipt.payer is only the DECLARED payer. Who actually paid comes from the evidence lines above.
+
+======================================================================
+Summary
+======================================================================
+- A · run(0) preflight (the call would revert): WILL_FAIL
+- A · run(1) sponsored send: SPONSORED · SENT · SPONSORED_SUCCESS · who paid: sponsor · https://atlantic.pharosscan.xyz/tx/0x582ae47afd1cb2e9e178d46df7a7aae9dec0df0d3b48244ce31d66cb5e4ab081
+- B · run(1) right-sized: SPONSORED
+- B · run(1) with a padded gas limit (300,000 gas at 20 gwei, like many tools default to): SPONSORED
+- C · run(1) preflight: DECLINED
+- prove warmup 0x5a4918b0: SPONSORED_SUCCESS · who paid: sponsor · https://atlantic.pharosscan.xyz/tx/0x5a4918b0bf017ce40f3988239530f17074b67564b0e8afc27047f587a69e8c7b
+- prove warmup 0xceb85f76: DECLINED_SENDER_PAID · who paid: sender · https://atlantic.pharosscan.xyz/tx/0xceb85f7688e8df2a5d962f3806f30a5c5357d527d0c685f872032018b89028d2
+
+RPC calls used: 102. Paste whopays-demo-log.txt back into the chat (it contains no keys).
