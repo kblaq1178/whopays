@@ -25,7 +25,7 @@ export function createMockClient({ accounts = {}, latencyMs = 0, startBlock = 34
     budgets: new Map(Object.entries(state.budgets)),
     locked: state.locked,
   });
-  const state = { balances: {}, budgets: {}, granted: {}, nonces: {}, locked: 410n * 10n ** 18n };
+  const state = { balances: {}, budgets: {}, granted: {}, nonces: {}, locked: 410n * 10n ** 18n, maxGasPrice: 20n * GWEI, withdrawal: 0n, paused: false };
   for (const [addr, a] of Object.entries(accounts)) {
     const k = low(addr);
     state.balances[k] = a.balanceWei;
@@ -39,8 +39,9 @@ export function createMockClient({ accounts = {}, latencyMs = 0, startBlock = 34
   const sent = [];
 
   const at = (tag) => {
-    if (tag === undefined || tag === 'latest' || tag === 'pending') return history.get(block);
+    if (tag === undefined || tag === 'latest' || tag === 'pending') return snap();
     const n = BigInt(tag);
+    if (n >= block) return snap(); // the head block reflects the live state (lets tests change it in place)
     let best = null;
     for (const [b, s] of history) if (b <= n && (best === null || b > best)) best = b;
     return history.get(best ?? startBlock);
@@ -134,7 +135,7 @@ export function createMockClient({ accounts = {}, latencyMs = 0, startBlock = 34
       case 'eth_getBalance': return hex(at(params[1]).balances.get(low(params[0])) ?? 0n);
       case 'eth_getBlockByNumber': {
         const n = params[0] === 'latest' ? block : BigInt(params[0]);
-        return { number: hex(n), baseFeePerGas: hex(GWEI), transactions: params[1] ? blocksTxs.get(n) ?? [] : (blocksTxs.get(n) ?? []).map((t) => t.hash) };
+        return { number: hex(n), timestamp: hex(1_765_000_000n + (n - startBlock)), baseFeePerGas: hex(GWEI), transactions: params[1] ? blocksTxs.get(n) ?? [] : (blocksTxs.get(n) ?? []).map((t) => t.hash) };
       }
       case 'eth_call': {
         const c = params[0];
@@ -167,8 +168,8 @@ export function createMockClient({ accounts = {}, latencyMs = 0, startBlock = 34
     const a = low(address);
     if (a === low(CONTRACTS.sponsorRegistry)) {
       if (functionName === 'lockedBalanceOf') return low(args[0]) === CS ? at(tag).locked : 0n;
-      if (functionName === 'maxGasPriceOf') return 20n * GWEI;
-      if (functionName === 'withdrawalOf') return [0n, 0n];
+      if (functionName === 'maxGasPriceOf') return low(args[0]) === CS ? state.maxGasPrice : 0n;
+      if (functionName === 'withdrawalOf') return low(args[0]) === CS && state.withdrawal > 0n ? [state.withdrawal, block + 256n] : [0n, 0n];
     }
     if (a === CS) {
       switch (functionName) {
@@ -178,7 +179,7 @@ export function createMockClient({ accounts = {}, latencyMs = 0, startBlock = 34
         case 'checkPayment': return evaluate(args[0]);
         case 'allowedTarget': return getAddress(CONTRACTS.referenceApp);
         case 'allowedSelector': return '0xa444f5e9';
-        case 'paused': return false;
+        case 'paused': return state.paused;
         case 'willPay': return (!from || low(from) === low(args[0].sender)) && evaluate(args[0])[0] === 0; // ctx.sender must be msg.sender
         default: break;
       }

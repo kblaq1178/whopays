@@ -9,6 +9,7 @@ export { decideVerdict, sizeGas, sizeFees, explainRevert, VERDICT } from './verd
 export { serializeSponsored, sponsoredSigningHash, signSponsored, decodeSponsored, rlpUint } from './encode.js';
 export { loadDotEnv, loadAccount, assertNoSecrets, safeLog, safeWriteFile, safeAppendFile, SecretLeakError } from './safety.js';
 export { renderVerdict } from './render.js';
+export { monitorSponsor, renderMonitor, assessPool, waterLevelWei, MONITOR_STATUS, MONITOR_EXIT } from './monitor.js';
 export { ATLANTIC, CONTRACTS, CHALLENGE_DECISIONS, DEFAULTS } from './constants.js';
 export { toJson, pros, gwei } from './units.js';
 export { runAgent, AGENT_LIVE_HARD_CAP } from './agent.js';

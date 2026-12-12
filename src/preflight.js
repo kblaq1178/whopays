@@ -4,6 +4,7 @@ import { getAddress, hexToBigInt } from 'viem';
 import { ATLANTIC, challengeAbi, CHALLENGE_DECISIONS, registryAbi, sponsorAbi } from './constants.js';
 import { errorText, revertDataOf } from './rpc.js';
 import { decideVerdict, sizeFees, sizeGas } from './verdict.js';
+import { resolveWaterLevelGas, waterLevelWei } from './monitor.js';
 
 const capCache = new Map();
 const same = (a, b) => Boolean(a && b && a.toLowerCase() === b.toLowerCase());
@@ -55,6 +56,7 @@ export async function preflight(client, req) {
       registry.maxGasPriceWei = await client.readContract({ address: client.contracts.sponsorRegistry, abi: registryAbi, functionName: 'maxGasPriceOf', args: [payer] });
       const [amount] = await client.readContract({ address: client.contracts.sponsorRegistry, abi: registryAbi, functionName: 'withdrawalOf', args: [payer] });
       registry.pendingExitWei = amount;
+      registry.waterLevelWei = waterLevelWei(registry.maxGasPriceWei, resolveWaterLevelGas(req.waterLevelGas));
     } catch (err) {
       registry = { error: errorText(err) };
     }

@@ -1,7 +1,7 @@
 {
   "name": "whopays",
-  "version": "0.3.0",
-  "description": "Know who pays before you send. Prove who paid after. Preflight, send and proof for Pharos 0x53 sponsored transactions, built on viem.",
+  "version": "0.4.0",
+  "description": "Know who pays before you send. Prove who paid after. Preflight, send, proof and sponsor-pool monitor for Pharos 0x53 sponsored transactions, built on viem.",
   "type": "module",
   "main": "./src/index.js",
   "exports": {
@@ -17,6 +17,9 @@
     "test": "node scripts/run-tests.mjs",
     "demo": "node demo-abc.mjs",
     "scan": "node scripts/secret-scan.mjs",
+    "verify-evidence": "node scripts/verify-evidence.mjs",
+    "monitor": "node bin/whopays.mjs monitor",
+    "preflight-cases": "node scripts/preflight-cases.mjs",
     "app": "node app/server.mjs",
     "app:mock": "node app/server.mjs --mock",
     "agent": "node agent.mjs",
@@ -26,5 +29,20 @@
   "license": "MIT",
   "dependencies": {
     "viem": "2.58.11"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kblaq1178/whopays.git"
+  },
+  "keywords": [
+    "pharos",
+    "sponsored-transactions",
+    "gasless",
+    "0x53",
+    "viem",
+    "sdk",
+    "cli",
+    "paymaster",
+    "sponsor-monitor"
+  ]
 }

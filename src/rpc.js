@@ -5,6 +5,7 @@ import { ATLANTIC, CONTRACTS } from './constants.js';
 import { pharosAtlantic } from './chain.js';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const envInt = (name, d) => (/^\d+$/.test(String(process.env[name] ?? '').trim()) ? Number(process.env[name]) : d);
 
 /**
  * Creates the read client WhoPays uses. Never holds keys.
@@ -17,7 +18,7 @@ export function createWhoPaysClient(opts = {}) {
   const minIntervalMs = opts.minIntervalMs ?? (isPublicRpc ? 200 : 0);
   const publicClient = createPublicClient({
     chain: pharosAtlantic,
-    transport: http(rpcUrl, { retryCount: 4, retryDelay: 800, timeout: 20_000 }),
+    transport: http(rpcUrl, { retryCount: opts.retryCount ?? envInt('WHOPAYS_RPC_RETRY_COUNT', 4), retryDelay: 800, timeout: opts.timeoutMs ?? envInt('WHOPAYS_RPC_TIMEOUT_MS', 20_000) }),
   });
 
   let last = 0;

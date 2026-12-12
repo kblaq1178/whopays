@@ -9,17 +9,20 @@
 //   --self-pay-c   let C pay a normal tx instead (self-pay fallback, ~0.00003 PROS from C)
 //   --no-send      preflight only, send nothing at all
 //
-// Output: whopays-demo-log.txt (paste this back) and whopays-demo-results.json.
+// Output: evidence/whopays-demo-log.txt and evidence/whopays-demo-results.json when it sends; with --no-send
+// (read-only) it writes reports/whopays-demo-log.txt and reports/whopays-demo-results.json (git-ignored) instead.
 // Private keys are read from .env only and are never printed or written. Every line is checked first.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import {
   createWhoPaysClient, preflight, send, prove, renderVerdict, loadDotEnv, loadAccount,
   safeLog, safeWriteFile, safeAppendFile, CONTRACTS, toJson, pros,
 } from './src/index.js';
 
 const args = new Set(process.argv.slice(2));
-const LOG = 'whopays-demo-log.txt';
-const RESULTS = 'whopays-demo-results.json';
+const OUT_DIR = args.has('--no-send') ? 'reports' : 'evidence';
+mkdirSync(OUT_DIR, { recursive: true });
+const LOG = `${OUT_DIR}/whopays-demo-log.txt`;
+const RESULTS = `${OUT_DIR}/whopays-demo-results.json`;
 const RUN = (n) => `0xa444f5e9${n.toString(16).padStart(64, '0')}`;
 const WARMUP_TXS = [
   '0x5a4918b0bf017ce40f3988239530f17074b67564b0e8afc27047f587a69e8c7b',

@@ -17,9 +17,12 @@ WhoPays `prove(txHash)` attributes a fee using independent evidence lines, and i
 ## Initial snapshots
 
 - **WhoPays run:** `npm run boundaries -- --broadcast` records the wallet balance, nonce, quota and `granted` flag for A, B and C at a start block and an end block. These are in `evidence/whopays-boundaries.json` (`snapshots.start` / `snapshots.end`) and tabled in [evidence/BOUNDARIES.md](../evidence/BOUNDARIES.md). Every step also records all three quotas at its own N-1 and N.
+- **Later state, for reference:** the snapshot numbers are as of their stated blocks. As of block 34491346 (Dec 12, 2026), A's quota is 0.0180507932 PROS after one later sponsored send from A outside the boundary run; B is unchanged at 0.0094010576 and C at 0. `npm run monitor` shows the live values.
 - **Kit cross-check run (Dec 11, 2026):** the starting quotas were A 0.0197433104, B 0.01 and C 0 (C was never granted). Wallets were about 0.0199–0.01998 PROS each. Sources: `evidence/challenge-01-isolation.json` (`quotaStart`, `quotaEnd`) and the per-step `snapshotBefore`/`snapshotAfter` in `evidence/challenge-0*.json` and `evidence/b-control.json`.
 
 ## Results: kit cross-check run (Dec 11, 2026)
+
+> **Cross-check only.** The submission's Account B control is [0xfee9fd80…8066](https://atlantic.pharosscan.xyz/tx/0xfee9fd80507282bd1948c8fef95c967ad6eb43706b43fa1faeb90f3e30898066), sent by the WhoPays run below. The kit-run control `0xe9fc36bc…fa56` in this table is an earlier, independent cross-check. Details: [evidence/KIT_CROSSCHECK.md](../evidence/KIT_CROSSCHECK.md).
 
 These were produced by the starter kit's katas on our accounts. WhoPays `prove` independently reaches the same attribution for each hash.
 
@@ -27,7 +30,7 @@ These were produced by the starter kit's katas on our accounts. WhoPays `prove` 
 |---|---|---|---|---|---|---|---|---|
 | [0x77d800da…](https://atlantic.pharosscan.xyz/tx/0x77d800da46ff9585b0f77ddc04f6717e27bbe10b36626f73957db2bee8bc33bf) | C claims A's identity in `payerData` | 0x53 · 0x0 | 29,120 × 1 gwei = 0.00002912 | −0.00002912 | none | A, B, C unchanged | **C (sender)** | The sponsor declined (C has no budget; `payerData` can't borrow A's). The declined tx was still included, so the sender paid. |
 | [0xa2211fd0…](https://atlantic.pharosscan.xyz/tx/0xa2211fd05366bdcbb8e2eade181b4be29d76f37234fa8ba45edefe9129cd9f01) | A `run(1)` with `value = 1` | 0x53 · 0x0 | 27,399 × 1 gwei = 0.000027399 | −0.000027399 | none | A 0.0197433104 → 0.0197433104 | **A (sender)** | NonZeroValue decline. The tampered call didn't touch A's quota. |
-| [0xe9fc36bc…](https://atlantic.pharosscan.xyz/tx/0xe9fc36bc3d02fbe676cabb668f953efdd817ead35dc4dc0a9978126ab901fa56) | **Account B control**, `run(1)` | 0x53 · 0x1 | 34,266 × 1 gwei = 0.000034266 | 0 | QuotaReserved 0.00053477 | B 0.01 → 0.00946523 | **Sponsor** | Approved. B paid 0, and B's quota dropped by exactly its own reserve (53,477 × 10 gwei). |
+| [0xe9fc36bc…](https://atlantic.pharosscan.xyz/tx/0xe9fc36bc3d02fbe676cabb668f953efdd817ead35dc4dc0a9978126ab901fa56) | Kit-run B control (cross-check), `run(1)` | 0x53 · 0x1 | 34,266 × 1 gwei = 0.000034266 | 0 | QuotaReserved 0.00053477 | B 0.01 → 0.00946523 | **Sponsor** | Approved. B paid 0, and B's quota dropped by exactly its own reserve (53,477 × 10 gwei). |
 | [0x681ae34c…](https://atlantic.pharosscan.xyz/tx/0x681ae34c989b89e531fcaab2d6e02c14079fed3f045d4f26a700779b50115602) | A `run(0)` (approved, then app revert) | 0x53 · 0x0 | 34,233 × 1 gwei = 0.000034233 | 0 | QuotaReserved 0.0015 | A 0.0197433104 → 0.0182433104 | **Sponsor** | Approved, then `ZeroInput()` reverted. The payer paid the gas, and the full reserve (150,000 × 10 gwei) left A's quota. |
 | [0xb18ad280…](https://atlantic.pharosscan.xyz/tx/0xb18ad280a85f1c154ebbab728d28b76d470066c58750df8fc256de66847cd2c9) | A calls `willPay` directly | 0x2 · 0x1 | 29,950 × 1 gwei = 0.00002995 | −0.00002995 | none | A unchanged (0.0182433104) | **A (sender)** | A normal transaction: the sender pays its own gas, and `willPay` returned false, so no budget moved. |
 
@@ -51,7 +54,7 @@ Run of 2026-12-11T19:35:30.610Z (UTC), accounts A `0x28a1…4BF8`, B `0xd088…2
 | 6 | b3: A clean run(1), sponsored | A | SPONSORED (Approved) | SPONSORED_SUCCESS | ✅ | [0x65b7c02d…](https://atlantic.pharosscan.xyz/tx/0x65b7c02dd17ca4ae398d6efe60646ab42ce9e4971ec3a1b6e1de989b673cd218) | 0x53 · success (0x1) | 34266 × 1 gwei = 0.000034266 PROS | sponsor | 0 | −0.0000641724 PROS | unchanged | unchanged | ✅ |
 | 7 | ctl: Account B control: clean run(1), sponsored | B | SPONSORED (Approved) | SPONSORED_SUCCESS | ✅ | [0xfee9fd80…](https://atlantic.pharosscan.xyz/tx/0xfee9fd80507282bd1948c8fef95c967ad6eb43706b43fa1faeb90f3e30898066) | 0x53 · success (0x1) | 34266 × 1 gwei = 0.000034266 PROS | sponsor | 0 | unchanged | −0.0000641724 PROS | unchanged | ✅ |
 
-**Revert cost (b1).** The payer paid 0.000034233 PROS of real gas, but A's quota dropped by the full reserve, 0.0000641724 PROS (gasLimit × maxFee). WhoPays sized that reserve from the matching successful call; the starter kit's sizing (150000 gas × eth_gasPrice 10 gwei) burns 0.0015 PROS for the same revert, about 23.3× more.
+**Revert cost (b1).** The payer paid 0.000034233 PROS of real gas, but A's quota dropped by the full reserve, 0.0000641724 PROS (gasLimit × maxFee). WhoPays sized that reserve from the matching successful run(1) (its sponsored eth_estimateGas +20%, 53,477 gas) at the block base fee +20% (1.2 gwei). The starter kit's fallback sizing for a call it cannot estimate (150000 gas × eth_gasPrice 10 gwei) would reserve 0.0015 PROS for the same revert, about 23.3× more. The gap comes from those two sizing inputs (gas limit and fee cap), not from a different protocol rule: the real gas paid is the same either way.
 
 <!-- WHOPAYS:BOUNDARIES:END -->
 

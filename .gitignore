@@ -6,3 +6,5 @@ node_modules/
 *.key
 keystore*.json
 .DS_Store
+# Previews, dry runs and mock runs (never committed evidence)
+reports/

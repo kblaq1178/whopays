@@ -2,6 +2,8 @@
 // WhoPays agent: node agent.mjs [--live] [--calls 5] [--allowance 0.0002] [--self-pay] [--mock]
 // Default is a DRY RUN: it reads the chain but sends nothing. --live allows at most 3 sponsored
 // sends from account A (PRIVATE_KEY_A in .env, never printed). --mock needs no keys and no network.
+import { mkdirSync } from 'node:fs';
+import path from 'node:path';
 import { parseEther } from 'viem';
 import { createWhoPaysClient, loadDotEnv, loadAccount, safeLog, safeAppendFile, safeWriteFile, toJson } from './src/index.js';
 import { runAgent, AGENT_LIVE_HARD_CAP } from './src/agent.js';
@@ -13,11 +15,14 @@ const val = (f, d) => {
   const i = argv.indexOf(`--${f}`);
   return i === -1 ? d : argv[i + 1];
 };
-const LOG = 'whopays-agent-log.txt';
-
 loadDotEnv('.env');
 const mock = has('mock');
 const live = has('live');
+// Only a real --live run is evidence (evidence/). Dry runs and --mock runs go to the git-ignored reports/ folder.
+const OUT_DIR = live && !mock ? 'evidence' : 'reports';
+mkdirSync(OUT_DIR, { recursive: true });
+const LOG = path.join(OUT_DIR, 'whopays-agent-log.txt');
+const RESULTS = path.join(OUT_DIR, 'whopays-agent-results.json');
 let client;
 let me;
 if (mock) {
@@ -45,5 +50,5 @@ const result = await runAgent({
   allowSelfPay: has('self-pay'),
   onEvent: (e) => out(`[${tag[e.kind] ?? e.kind}] ${e.text}${e.explorerUrl ? `\n        ${e.explorerUrl}` : ''}`),
 });
-safeWriteFile('whopays-agent-results.json', toJson(result) + '\n');
-out(`\nLog saved to ${LOG}. It contains no keys.`);
+safeWriteFile(RESULTS, toJson(result) + '\n');
+out(`\nLog saved to ${LOG.replace(/\\/g, '/')}, results in ${RESULTS.replace(/\\/g, '/')}. Neither contains keys.`);

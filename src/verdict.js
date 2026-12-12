@@ -146,6 +146,13 @@ export function decideVerdict(facts) {
       reasons.push('The sponsor has no locked balance in SponsorRegistry (below the water level).');
       return done(VERDICT.BLOCKED, 'nobody', 'The network would refuse this before it lands: the sponsor has no funds locked. Nothing would be charged.');
     }
+    if (registry.lockedWei !== undefined && registry.waterLevelWei && registry.lockedWei < registry.waterLevelWei) {
+      reasons.push(`The sponsor's locked balance (${pros(registry.lockedWei)}) is below its water level (${pros(registry.waterLevelWei)}, estimated as gas-price cap × 20 billion gas) (TX_SPONSOR_BELOW_WATER_LEVEL).`);
+      return done(VERDICT.BLOCKED, 'nobody', 'The network would refuse this before it lands: the sponsor is below its water level. Nothing would be charged.');
+    }
+    if (registry.lockedWei !== undefined && registry.waterLevelWei && registry.lockedWei * 10000n < registry.waterLevelWei * (10000n + DEFAULTS.poolWarnMarginBps)) {
+      warnings.push({ code: 'POOL_NEAR_WATER_LEVEL', text: `The sponsor's locked balance (${pros(registry.lockedWei)}) is within ${Number(DEFAULTS.poolWarnMarginBps) / 100}% of its estimated water level (${pros(registry.waterLevelWei)}). Below it, every sponsored tx is refused before inclusion. Run "whopays monitor" to watch it.` });
+    }
   }
 
   // ---- sponsor decision ----

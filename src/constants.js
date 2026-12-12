@@ -90,4 +90,15 @@ export const DEFAULTS = Object.freeze({
   budgetShareWarnBps: 2500n, // 25%
   // Warn when the remaining budget covers fewer than this many sends of this size.
   lowRunwaySends: 10n,
+  // Water level = max txs per block × max gas per tx × maxGasPrice. Kit docs: ~200 PROS at 10 gwei, ~400 PROS at 20 gwei
+  // (20 billion gas). An estimate: override with WHOPAYS_WATER_LEVEL_GAS.
+  waterLevelGas: 20_000_000_000n,
+  // Monitor: WARN when the locked balance is less than this share above the water level.
+  poolWarnMarginBps: 500n, // 5%
+  // Monitor runway reference send: right-sized run(1) (44,564 sponsored estimate +20%).
+  monitorGasPerSend: 53477n,
+  // Real gas used by an approved run(1) on Atlantic (measured), for pool headroom in sends.
+  measuredSponsoredGasUsed: 34266n,
+  // Monitor drain trend: compare the locked balance with this many blocks ago (about 1 hour on Atlantic).
+  monitorLookbackBlocks: 3000n,
 });

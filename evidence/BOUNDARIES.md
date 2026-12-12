@@ -18,7 +18,7 @@ Network: Pharos Atlantic (688689) · sponsor ChallengeSponsor `0xfa219F1493D5ee6
 | 6 | b3: A clean run(1), sponsored | A | SPONSORED (Approved) | SPONSORED_SUCCESS | ✅ | [0x65b7c02d…](https://atlantic.pharosscan.xyz/tx/0x65b7c02dd17ca4ae398d6efe60646ab42ce9e4971ec3a1b6e1de989b673cd218) | 0x53 · success (0x1) | 34266 × 1 gwei = 0.000034266 PROS | sponsor | 0 | −0.0000641724 PROS | unchanged | unchanged | ✅ |
 | 7 | ctl: Account B control: clean run(1), sponsored | B | SPONSORED (Approved) | SPONSORED_SUCCESS | ✅ | [0xfee9fd80…](https://atlantic.pharosscan.xyz/tx/0xfee9fd80507282bd1948c8fef95c967ad6eb43706b43fa1faeb90f3e30898066) | 0x53 · success (0x1) | 34266 × 1 gwei = 0.000034266 PROS | sponsor | 0 | unchanged | −0.0000641724 PROS | unchanged | ✅ |
 
-**Revert cost (b1).** The payer paid 0.000034233 PROS of real gas, but A's quota dropped by the full reserve, 0.0000641724 PROS (gasLimit × maxFee). WhoPays sized that reserve from the matching successful call; the starter kit's sizing (150000 gas × eth_gasPrice 10 gwei) burns 0.0015 PROS for the same revert, about 23.3× more.
+**Revert cost (b1).** The payer paid 0.000034233 PROS of real gas, but A's quota dropped by the full reserve, 0.0000641724 PROS (gasLimit × maxFee). WhoPays sized that reserve from the matching successful run(1) (its sponsored eth_estimateGas +20%, 53,477 gas) at the block base fee +20% (1.2 gwei). The starter kit's fallback sizing for a call it cannot estimate (150000 gas × eth_gasPrice 10 gwei) would reserve 0.0015 PROS for the same revert, about 23.3× more. The gap comes from those two sizing inputs (gas limit and fee cap), not from a different protocol rule: the real gas paid is the same either way.
 
 ## Snapshots
 
@@ -37,6 +37,8 @@ Network: Pharos Atlantic (688689) · sponsor ChallengeSponsor `0xfa219F1493D5ee6
 | A | `0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8` | 0.01980409 PROS | 15 | 0.0181149656 PROS | true |
 | B | `0xd0887Ed0876c1e9f9f6561E723baEEfeb76b2265` | 0.019979 PROS | 3 | 0.0094010576 PROS | true |
 | C | `0x61A7050b50E84D25f26d70aBB13a7F1875013Ad2` | 0.01992076 PROS | 3 | 0 PROS | false |
+
+Snapshot values are as of the blocks shown, not live. For today's budgets run `npm run monitor`.
 
 ## Verdict
 

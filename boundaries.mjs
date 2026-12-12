@@ -10,8 +10,10 @@
 //
 // Keys: PRIVATE_KEY_A/B/C from .env, through WhoPays' safety loader. Never printed or written;
 // every line goes through the secret guard. Env: PHAROS_RPC_URL, PHAROS_CHALLENGE_SPONSOR, PHAROS_REFERENCE_APP.
-// Output: whopays-boundaries-log.txt (paste it back), and on --broadcast evidence/whopays-boundaries.json,
-// evidence/BOUNDARIES.md and the generated table in docs/FEE_ATTRIBUTION.md.
+// Output: a real --broadcast writes evidence/whopays-boundaries-log.txt, evidence/whopays-boundaries.json,
+// evidence/BOUNDARIES.md and the generated table in docs/FEE_ATTRIBUTION.md. Previews and --mock runs only write
+// to the git-ignored reports/ folder (reports/whopays-boundaries-log.txt, reports/whopays-boundaries-preview.json,
+// reports/mock/...), so they never overwrite committed evidence.
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { getAddress, isAddress } from 'viem';
@@ -30,8 +32,11 @@ const val = (f) => {
 const broadcast = has('broadcast');
 const addressOnly = has('address-only');
 const mock = has('mock');
-const outDir = path.resolve(val('out-dir') ?? '.');
-const LOG = path.join(outDir, 'whopays-boundaries-log.txt');
+// Real broadcasts write committed evidence; previews and mock runs stay in the git-ignored reports/ folder.
+const realBroadcast = broadcast && !mock;
+const outDir = path.resolve(val('out-dir') ?? (mock ? path.join('reports', 'mock') : '.'));
+const reportsDir = val('out-dir') ? outDir : path.resolve('reports');
+const LOG = realBroadcast || (mock && broadcast) ? path.join(outDir, 'evidence', 'whopays-boundaries-log.txt') : path.join(reportsDir, 'whopays-boundaries-log.txt');
 
 loadDotEnv('.env');
 if (addressOnly && broadcast) {
@@ -42,7 +47,7 @@ if (!addressOnly && !(existsSync('.gitignore') && /^\.env\s*$/m.test(readFileSyn
   console.error('Refusing to run: .gitignore must contain a line ".env" so your keys can never be committed.');
   process.exit(1);
 }
-mkdirSync(outDir, { recursive: true });
+mkdirSync(path.dirname(LOG), { recursive: true });
 safeWriteFile(LOG, '');
 const say = (t = '') => {
   safeLog(t);
@@ -133,10 +138,13 @@ if (broadcast) {
   safeWriteFile(path.join(evDir, 'BOUNDARIES.md'), renderBoundariesMarkdown(report));
   const docPath = path.join(outDir, 'docs', 'FEE_ATTRIBUTION.md');
   if (existsSync(docPath)) safeWriteFile(docPath, replaceAttributionBlock(readFileSync(docPath, 'utf8'), renderAttributionBlock(report)));
-  say(`\nWrote evidence/whopays-boundaries.json, evidence/BOUNDARIES.md${existsSync(docPath) ? ' and the generated table in docs/FEE_ATTRIBUTION.md' : ''}.`);
+  const rel = (x) => path.relative(process.cwd(), x).replace(/\\/g, '/');
+  say(`\nWrote ${rel(path.join(evDir, 'whopays-boundaries.json'))}, ${rel(path.join(evDir, 'BOUNDARIES.md'))}${existsSync(docPath) ? ` and the generated table in ${rel(docPath)}` : ''}.`);
   if (!report.verdict.allPassed) process.exitCode = 1;
 } else {
-  safeWriteFile(path.join(outDir, 'whopays-boundaries-preview.json'), `${toJson(report)}\n`);
-  say('\nPreview only: nothing was signed or sent. Wrote whopays-boundaries-preview.json. Run with --broadcast to send.');
+  mkdirSync(reportsDir, { recursive: true });
+  const previewPath = path.join(reportsDir, 'whopays-boundaries-preview.json');
+  safeWriteFile(previewPath, `${toJson(report)}\n`);
+  say(`\nPreview only: nothing was signed or sent. Wrote ${path.relative(process.cwd(), previewPath)} (git-ignored). Run with --broadcast to send.`);
 }
-say(`Paste ${path.basename(LOG)} back into the chat (it contains no keys).`);
+say(`Log: ${path.relative(process.cwd(), LOG)} (it contains no keys).`);

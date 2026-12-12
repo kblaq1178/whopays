@@ -48,7 +48,7 @@ function paddingNote(report) {
   const pc = b1?.paddingComparison;
   if (!pc || pc.quotaBurnedWei === undefined || pc.quotaBurnedWei === null) return '';
   const ratio = Number((BigInt(pc.kitStyleReserveWei) * 10n) / BigInt(pc.quotaBurnedWei)) / 10;
-  return `**Revert cost (b1).** The payer paid ${pros(pc.actualPayerFeeWei)} of real gas, but A's quota dropped by the full reserve, ${pros(pc.quotaBurnedWei)} (gasLimit × maxFee). WhoPays sized that reserve from the matching successful call; the starter kit's sizing (${pc.kitStyle}) burns ${pros(pc.kitStyleReserveWei)} for the same revert, about ${ratio}× more.`;
+  return `**Revert cost (b1).** The payer paid ${pros(pc.actualPayerFeeWei)} of real gas, but A's quota dropped by the full reserve, ${pros(pc.quotaBurnedWei)} (gasLimit × maxFee). WhoPays sized that reserve from the matching successful run(1) (its sponsored eth_estimateGas +20%, ${b1.inputs?.gasLimit ?? 'n/a'} gas) at the block base fee +20% (${b1.inputs?.maxFeePerGas ? gwei(b1.inputs.maxFeePerGas) : 'n/a'}). The starter kit's fallback sizing for a call it cannot estimate (${pc.kitStyle}) would reserve ${pros(pc.kitStyleReserveWei)} for the same revert, about ${ratio}× more. The gap comes from those two sizing inputs (gas limit and fee cap), not from a different protocol rule: the real gas paid is the same either way.`;
 }
 
 /** evidence/BOUNDARIES.md */
