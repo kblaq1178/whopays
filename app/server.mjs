@@ -128,8 +128,8 @@ async function api(req, res, url) {
       sponsor: CONTRACTS.challengeSponsor, target: CONTRACTS.referenceApp, accounts: publicAccounts(),
       scenarios: Object.fromEntries(Object.entries(SCENARIOS).map(([k, v]) => [k, v.label])),
       samples: MOCK ? fixtureHashes() : [
-        { hash: '0x582ae47afd1cb2e9e178d46df7a7aae9dec0df0d3b48244ce31d66cb5e4ab081', note: 'Your first WhoPays send (A, run(1))' },
-        { hash: '0xceb85f7688e8df2a5d962f3806f30a5c5357d527d0c685f872032018b89028d2', note: 'Your warmup decline' },
+        { hash: '0x582ae47afd1cb2e9e178d46df7a7aae9dec0df0d3b48244ce31d66cb5e4ab081', note: 'First WhoPays send (A run(1), Dec 11)' },
+        { hash: '0xceb85f7688e8df2a5d962f3806f30a5c5357d527d0c685f872032018b89028d2', note: 'Warmup decline (TargetedSponsor)' },
         { hash: '0x1be2dc50de7bcc75f60346de61daa65b8c2016fabd7ef600c858dc64564a7ac6', note: 'Approve-then-revert (public)' },
       ],
     });

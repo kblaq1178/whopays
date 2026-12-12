@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// npm run preflight-cases [-- --out evidence/preflight-cases.json]
-// Regenerates evidence/preflight-cases.json: reproducible preflight decisions (inputs → verdict → reason) for the
+// npm run preflight-cases [-- --write-evidence] [-- --out <file>]
+// Writes reports/preflight-cases.json by default (reports/ is git-ignored). With --write-evidence it rewrites the tracked
+// evidence/preflight-cases.json instead, whose timestamps and live block numbers then change.
+// Generates reproducible preflight decisions (inputs → verdict → reason) for the
 // edge cases a sponsored-tx client hits. Keyless and read-only: nothing is signed or sent.
 // Every case is labeled with its source: "live" (real reads on the public Atlantic RPC at a stated block) or
 // "mock" (WhoPays' in-memory chain, for states the live sponsor is not in, such as exiting or below the water level).
@@ -13,7 +15,8 @@ import { friendlyError } from '../src/cliErrors.js';
 
 const argv = process.argv.slice(2);
 const oi = argv.indexOf('--out');
-const out = path.resolve(oi === -1 ? 'evidence/preflight-cases.json' : argv[oi + 1]);
+const writeEvidence = argv.includes('--write-evidence');
+const out = path.resolve(oi !== -1 ? argv[oi + 1] : writeEvidence ? 'evidence/preflight-cases.json' : 'reports/preflight-cases.json');
 
 // Public challenge accounts (the same addresses as evidence/whopays-boundaries.json). No keys involved.
 const A = '0x28a1dEb4596ad7c1de1f8b8a7CC5b8c175Cf4BF8';
@@ -95,3 +98,4 @@ for (const c of cases) {
 mkdirSync(path.dirname(out), { recursive: true });
 safeWriteFile(out, `${toJson({ tool: 'whopays preflight-cases', generatedAt: new Date().toISOString(), note: 'Keyless and read-only: nothing was signed or sent. "live" cases are real reads on Atlantic at the stated block; "mock" cases use the in-memory chain for sponsor states that the live sponsor is not in.', cases: results })}\n`);
 safeLog(`\nWrote ${path.relative(process.cwd(), out)} (${results.length} cases).`);
+if (!writeEvidence && oi === -1) safeLog('The tracked evidence/preflight-cases.json was left unchanged. Use --write-evidence to update it.');

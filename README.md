@@ -20,6 +20,8 @@ npm run monitor           # live sponsor pool health: locked balance vs water le
 
 Every result is also in the repo: [SUBMISSION_PROOF.md](SUBMISSION_PROOF.md), [evidence/BOUNDARIES.md](evidence/BOUNDARIES.md), [evidence/preflight-cases.json](evidence/preflight-cases.json) and [docs/FEE_ATTRIBUTION.md](docs/FEE_ATTRIBUTION.md).
 
+`npm run preflight-cases` regenerates the edge-case file into the git-ignored `reports/` folder by default, so it never changes the tracked `evidence/preflight-cases.json`. Only `npm run preflight-cases -- --write-evidence` rewrites the tracked file; if that happens, `git checkout evidence/preflight-cases.json` restores it.
+
 > **Submission summary: Build Gasless on Pharos, Track 2 (Preflight Guard / Monitor SDK or CLI)**
 > - **What we built:** a viem-based SDK, CLI, local app and agent that predicts who will pay for a Pharos `0x53` transaction before you sign (`preflight`, five verdicts), sends only when that's safe (`send`), proves who actually paid from receipts and state (`prove`), and watches the sponsor's SponsorRegistry pool against its water level (`monitor`).
 > - **Boundary verification:** `npm run boundaries` covers Boundary A (identity and call isolation), Boundary B (fee attribution and quota accounting) and the Account B control. WhoPays predicts each step, sends it, then proves it, using any fresh A/B/C accounts. Results: [evidence/BOUNDARIES.md](evidence/BOUNDARIES.md) and [evidence/whopays-boundaries.json](evidence/whopays-boundaries.json).
@@ -37,6 +39,14 @@ WhoPays is a small Node package for Pharos Atlantic gasless (type `0x53`) transa
 
 Built for the Pharos **Build Gasless on Pharos** developer challenge (Track 2: Preflight Guard / Monitor SDK or CLI). It ships as three parts on one engine: the package, a local web app (`npm run app`) and a budget-aware agent (`npm run agent`).
 
+**Terminal output, captured on Dec 12, 2026 (read-only, no keys):**
+
+![whopays monitor: live sponsor pool, WARN with a 2.49% margin above the estimated water level](docs/img/terminal-monitor.png)
+
+![npm run verify-evidence: all 7 boundary transactions re-proven from the public RPC, all match](docs/img/terminal-verify-evidence.png)
+
+![whopays preflight for account C: DECLINED, never granted a budget; and a friendly error for an invalid transaction hash](docs/img/terminal-preflight-c-declined.png)
+
 ## What it adds on top of the starter kit
 
 The official kit ships a basic preflight guard (`tracks/02-preflight-guard`) and `./lab inspect`. WhoPays reuses the kit's verified constants and `0x53` encoding rules (and is tested byte-for-byte against the kit encoder), and adds:
@@ -52,7 +62,7 @@ The official kit ships a basic preflight guard (`tracks/02-preflight-guard`) and
 | Who paid | `inspect` with pre/post snapshots | `prove()` on **any** hash with no snapshots. It reads balance and budget at block N-1 vs N, decodes payer logs, checks for other same-block transactions that would mix the balance delta, counts agreeing evidence lines (`proven` / `likely` / `inconclusive`), and reports **padding waste** (budget charged vs real gas cost) |
 | Secrets | `proof-pack` scan | Every printed or written line goes through a key check that **refuses** to output a key. `npm run scan` compares every file against your real `.env` values without printing them |
 
-Real example (`prove` on our kit-run cross-check transaction `0x681ae34c…`): ChallengeSponsor approved `run(0)`, the call reverted, and **0.0015 PROS of budget was reserved for a transaction whose gas cost 0.000034 PROS. 97.7% of the reservation was padding** (150,000 gas × 10 gwei). WhoPays catches the revert before signing, and its sizing (the matching estimate +20% at base fee +20%) reserved 0.0000641724 PROS for the same kind of revert in our own run.
+Real example (`prove` on the kit-run cross-check transaction `0x681ae34c…`): ChallengeSponsor approved `run(0)`, the call reverted, and **0.0015 PROS of budget was reserved for a transaction whose gas cost 0.000034 PROS. 97.7% of the reservation was padding** (150,000 gas × 10 gwei). WhoPays catches the revert before signing, and its sizing (the matching estimate +20% at base fee +20%) reserved 0.0000641724 PROS for the same kind of revert in our own run.
 
 ## Verdicts (`preflight`): five
 
@@ -151,7 +161,8 @@ Read-only tools (no keys needed):
 node bin/whopays.mjs monitor                       # sponsor pool health (or: npm run monitor)
 node bin/whopays.mjs monitor --json                # machine-readable, same exit codes
 npm run verify-evidence                            # re-prove the 7 committed boundary txs
-npm run preflight-cases                            # regenerate evidence/preflight-cases.json (keyless, no txs)
+npm run preflight-cases                            # write reports/preflight-cases.json (keyless, no txs; tracked file untouched)
+npm run preflight-cases -- --write-evidence        # rewrite the tracked evidence/preflight-cases.json (timestamps and blocks change)
 node bin/whopays.mjs prove 0xceb85f7688e8df2a5d962f3806f30a5c5357d527d0c685f872032018b89028d2
 node bin/whopays.mjs preflight 0xYourAddress --input 0
 npm run boundaries -- --address-only --a 0x… --b 0x… --c 0x…
@@ -265,7 +276,7 @@ Also exported: `pharosAtlantic` (a viem chain that serializes `0x53` when a requ
 `npm test` runs offline (network access is disabled inside the tests):
 - **Codec:** 25 golden vectors produced by the official kit encoder, including r and s leading-zero cases. Digest, decode and re-serialization are byte-identical, and fresh-key round trips recover the sender.
 - **Verdicts:** every verdict path, gas and fee sizing, waste and runway warnings, and conservative handling when previews disagree.
-- **Proofs:** 7 real Atlantic transactions captured read-only (sponsored success, approve-then-revert, decline, self-paid, two warmup transactions from our own wallet and our first WhoPays send). Also contradiction, mixed-block and missing-evidence cases.
+- **Proofs:** 7 real Atlantic transactions captured read-only (sponsored success, approve-then-revert, decline, self-paid, two warmup transactions from the project wallet and the first WhoPays send). Also contradiction, mixed-block and missing-evidence cases.
 - **Send:** path selection against an in-memory fake chain (sponsored, refuse, opt-in self-pay, force, guardrail, RPC refusal).
 - **Secrets:** output refusal, key-free errors and the `.env` comparison.
 - **Mock chain end to end:** preflight → send → prove for sponsored, declined, forced-decline, self-pay and revert paths.
@@ -288,6 +299,8 @@ Also exported: `pharosAtlantic` (a viem chain that serializes `0x53` when a requ
 ## Network facts used (from the starter kit)
 
 Chain `688689` · RPC `https://atlantic.dplabs-internal.com` (500 req / 5 min) · ChallengeSponsor `0xfa219F1493D5ee63cEbC266327E40F0A299D431B` (cap 300,000 gas per tx, reserves `gasLimit × maxFeePerGas`) · ReferenceApp `0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983` (`run(0)` reverts `ZeroInput()`) · SponsorRegistry `0x6971878d08a820dcd2ac83a879752788ade4f6c5`.
+
+**Which sponsor?** The Notion campaign page lists `0x78e4F60a08118F57b63f063bAC296cC38a4adA66` as the "Core challenge sponsor". That address is the kit's TargetedSponsor, which the kit describes as not used for the A/B/C quota exercises. The kit's A/B/C quota exercise uses ChallengeSponsor `0xfa219F1493D5ee63cEbC266327E40F0A299D431B`, and that is the sponsor WhoPays' boundary run targets.
 
 Credit: the `0x53` encoding rules, constants and fee-attribution rules come from [code-tsao/pharos-sponsored-tx-challenge-starter-kit](https://github.com/code-tsao/pharos-sponsored-tx-challenge-starter-kit).
 

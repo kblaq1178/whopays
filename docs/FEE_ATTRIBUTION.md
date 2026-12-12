@@ -1,6 +1,6 @@
 # Fee attribution: who paid each transaction, and why
 
-This write-up covers the "Build Gasless on Pharos" requirement to explain the results using balances, receipts and settlement evidence. Every number below comes from Pharos Atlantic (chain 688689), from transactions sent by our challenge accounts A, B and C.
+This write-up covers the "Build Gasless on Pharos" requirement to explain the results using balances, receipts and settlement evidence. Every number below comes from Pharos Atlantic (chain 688689), from transactions sent by the project's challenge accounts A, B and C.
 
 ## Method
 
@@ -12,7 +12,7 @@ WhoPays `prove(txHash)` attributes a fee using independent evidence lines, and i
 4. **Payer settlement log.** ChallengeSponsor emits `QuotaReserved(sender, nonce, reservedWei, remainingWei)` only when `willPay` approves, and the event survives a target revert. If the log is missing on a `0x53` sent to this sponsor, the sponsor declined.
 5. **Quota readings at block heights.** WhoPays reads `remainingBudgetWei(A)`, `(B)` and `(C)` at N-1 and at N. An approval lowers the sender's quota by exactly `reservedWei = gasLimit × maxFeePerGas`. A decline leaves every quota unchanged, and so does a direct call.
 
-**Why vault deltas alone aren't used.** The SponsorRegistry locked balance is one shared pool. Every participant's sponsored transactions draw from it, and several can land in the same block. Its change in block N mixes other people's fees with ours, so it can't tell you who paid for a specific transaction. WhoPays reports it as *context only* and never uses it as proof. The guide says the same: "Changes in the shared vault balance alone are not sufficient attribution evidence."
+**Why vault deltas alone aren't used.** The SponsorRegistry locked balance is one shared pool. Every participant's sponsored transactions draw from it, and several can land in the same block. Its change in block N mixes other participants' fees with this project's, so it can't tell you who paid for a specific transaction. WhoPays reports it as *context only* and never uses it as proof. The guide says the same: "Changes in the shared vault balance alone are not sufficient attribution evidence."
 
 ## Initial snapshots
 
@@ -24,7 +24,7 @@ WhoPays `prove(txHash)` attributes a fee using independent evidence lines, and i
 
 > **Cross-check only.** The submission's Account B control is [0xfee9fd80…8066](https://atlantic.pharosscan.xyz/tx/0xfee9fd80507282bd1948c8fef95c967ad6eb43706b43fa1faeb90f3e30898066), sent by the WhoPays run below. The kit-run control `0xe9fc36bc…fa56` in this table is an earlier, independent cross-check. Details: [evidence/KIT_CROSSCHECK.md](../evidence/KIT_CROSSCHECK.md).
 
-These were produced by the starter kit's katas on our accounts. WhoPays `prove` independently reaches the same attribution for each hash.
+These were produced by the starter kit's katas on the project's accounts. WhoPays `prove` independently reaches the same attribution for each hash.
 
 | Tx | What | Type · status | gasUsed × price = fee | Sender Δ (N-1→N) | Payer log | Quota movement | Fee paid by | Why |
 |---|---|---|---|---|---|---|---|---|
@@ -60,7 +60,7 @@ Run of 2026-12-11T19:35:30.610Z (UTC), accounts A `0x28a1…4BF8`, B `0xd088…2
 
 ## Expected protocol behavior vs discrepancy
 
-The guide asks us to separate expected protocol behavior from real discrepancies. All of the following are **expected**, documented behavior. None of them is a vulnerability:
+The guide asks participants to separate expected protocol behavior from real discrepancies. All of the following are **expected**, documented behavior. None of them is a vulnerability:
 
 | Observation | Expected? | Why |
 |---|---|---|

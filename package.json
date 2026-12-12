@@ -1,6 +1,6 @@
 {
   "name": "whopays",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Know who pays before you send. Prove who paid after. Preflight, send, proof and sponsor-pool monitor for Pharos 0x53 sponsored transactions, built on viem.",
   "type": "module",
   "main": "./src/index.js",

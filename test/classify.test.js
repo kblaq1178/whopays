@@ -32,7 +32,7 @@ test('approve-then-revert shows the quota burned and the padding waste', () => {
   assert.match(p.revertReason, /ZeroInput/);
 });
 
-test('Kehinde’s warmup decline: sender charged exactly 33,124 gas × 1 gwei', () => {
+test('Warmup decline: sender charged exactly 33,124 gas × 1 gwei', () => {
   const c = cases.find((x) => x.hash.startsWith('0xceb85f'));
   const p = classifyEvidence(c.evidence);
   assert.equal(p.feeWei, 33_124_000_000_000n);
